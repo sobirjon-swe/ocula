@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils'
 
 export function Table({ children }: { children: ReactNode }) {
   return (
-    <div className="overflow-x-auto rounded-xl bg-white ring-1 ring-neutral-200">
+    <div className="data-table">
       <table className="w-full border-collapse text-sm">{children}</table>
     </div>
   )

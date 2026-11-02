@@ -209,11 +209,11 @@ test('POS shows stock, customer debt and posts atomic split payment checkout', a
 }) => {
     await setup(page)
     await page.goto('/pos')
-    await expect(page.getByText('A:3 · B:1')).toBeVisible()
+    await expect(page.locator('.pos-stock-chip')).toHaveText([/A:\s*3/, /B:\s*1/])
     await page.getByRole('button', { name: 'Add', exact: true }).first().click()
     await page.getByLabel('Customer · name or phone').fill('Ali')
     await page.getByRole('button', { name: 'Ali · +998901112233' }).click()
-    await expect(page.getByText('Customer debt: 50000.00')).toBeVisible()
+    await expect(page.getByText('Customer debt: 50 000 so‘m')).toBeVisible()
     await page.keyboard.press('F2')
     await expect(page.locator('#checkout-amount')).toBeFocused()
     await page.locator('#checkout-amount').fill('125000.00')
@@ -305,7 +305,7 @@ test('desktop POS and mobile clinic/workshop have usable rendered layouts', asyn
     await setup(page)
     await page.setViewportSize({ width: 1440, height: 1000 })
     await page.goto('/pos')
-    await expect(page.getByText('A:3 · B:1')).toBeVisible()
+    await expect(page.locator('.pos-stock-chip')).toHaveText([/A:\s*3/, /B:\s*1/])
     await page.screenshot({
         path: 'test-results/pos-desktop.png',
         fullPage: true,
@@ -493,3 +493,34 @@ test('workshop records a defect by material and reason without a note dialog', a
 })
 
 test('Enter adds a current name or SKU result without requiring a barcode',async({page})=>{await setup(page);await page.goto('/pos');await page.getByLabel('Product name or barcode').fill('Ray Ban');await page.getByLabel('Product name or barcode').press('Enter');await expect(page.getByLabel('Quantity',{exact:true})).toHaveValue('1');await expect(page.locator('aside').last().getByText('Ray Ban · RAY-1',{exact:true})).toBeVisible()})
+
+test('director starts on overview and widgets rearrange without phone overflow', async ({page}) => {
+    await setup(page)
+    await page.route('**/api/v1/analytics/dashboard**', route => route.fulfill({contentType:'application/json', body:JSON.stringify({data:{cash_net_today:'9999999999999.99',net_profit_today:'50000.00',total_debt:'25000.00',overdue_orders:2,outstanding_liability:'10000.00',month_elapsed_percent:'20.00',attention:[],branch_ranking:[]}})}))
+    await page.setViewportSize({width:1440,height:1000})
+    await page.goto('/')
+    await expect(page).toHaveURL(/\/reports$/)
+    await expect(page.getByRole('heading',{name:'Operations overview'})).toBeVisible()
+    const desktop = await page.locator('.widget').evaluateAll(elements=>elements.map(element=>element.getBoundingClientRect().x))
+    expect(desktop[1]).toBeGreaterThan(desktop[0])
+    await page.setViewportSize({width:390,height:844})
+    const phone = await page.locator('.widget').evaluateAll(elements=>elements.map(element=>({x:element.getBoundingClientRect().x,y:element.getBoundingClientRect().y})))
+    expect(phone[1].x).toBe(phone[0].x)
+    expect(phone[1].y).toBeGreaterThan(phone[0].y)
+    const metricX=await page.locator('.dashboard-metrics dd').evaluateAll(elements=>elements.map(el=>el.getBoundingClientRect().x))
+    expect(metricX[1]).toBeGreaterThan(metricX[0])
+    expect(metricX[2]).toBe(metricX[0])
+    await page.getByLabel('Language',{exact:true}).selectOption('ru')
+    await expect(page.getByRole('heading',{name:'Обзор деятельности'})).toBeVisible()
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy()
+})
+
+test('report printing retains dashboard figures', async ({page}) => {
+    await setup(page)
+    await page.route('**/api/v1/analytics/dashboard**', route => route.fulfill({contentType:'application/json',body:JSON.stringify({data:{cash_net_today:'125000.00',net_profit_today:'50000.00',total_debt:'0.00',overdue_orders:0,outstanding_liability:'0.00',month_elapsed_percent:'20.00',attention:[],branch_ranking:[]}})}))
+    await page.goto('/reports')
+    const amount=page.getByText('125 000 so‘m',{exact:true})
+    await expect(amount).toBeVisible()
+    await page.emulateMedia({media:'print'})
+    await expect(amount).toHaveCSS('visibility','visible')
+})

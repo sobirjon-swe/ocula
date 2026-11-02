@@ -256,7 +256,7 @@ export function ResourceDetails({
     return (
         <section
             className={
-                'print-target space-y-5 rounded-xl border border-neutral-200 bg-white p-5 ' +
+                'print-target glass-panel space-y-5 p-5 ' +
                 (resource.path === 'work-orders'
                     ? '[&_button]:min-h-[60px]'
                     : '')
@@ -1425,7 +1425,7 @@ export function ResourcePage({ resource: supplied }: { resource?: Resource }) {
             </div>
             {resource.path === 'cash/movements' && <CashSummary />}
             {create && (
-                <section className="rounded-xl border border-neutral-200 bg-white p-5">
+                <section className="glass-panel p-5">
                     <ResourceCreate
                         resource={resource}
                         onDone={() => setCreate(false)}
@@ -1780,7 +1780,7 @@ function CashSummary() {
         q = useList('/cash/summary')
     const body = (q.data as { data?: Row | null })?.data
     return (
-        <section className="space-y-3 rounded-xl border border-neutral-200 bg-white p-5">
+        <section className="glass-panel space-y-3 p-5">
             <h2 className="text-lg font-semibold">
                 {w(
                     'Joriy smena kassasi',

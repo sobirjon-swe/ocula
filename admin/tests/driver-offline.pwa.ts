@@ -123,7 +123,9 @@ test('production PWA cold reload keeps route and balance, queues GPS delivery an
                     { once: true },
                 ),
             )
-        const cache = await caches.open('optika-driver-shell-v3')
+        const names = (await caches.keys()).filter(key => key.startsWith('optika-driver-shell-'))
+        if (names.length !== 1) throw new Error('Expected one current driver shell cache')
+        const cache = await caches.open(names[0])
         return (await cache.keys()).map(
             (request) => new URL(request.url).pathname,
         )

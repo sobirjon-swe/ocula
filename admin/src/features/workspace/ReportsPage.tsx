@@ -200,25 +200,24 @@ export function ReportsPage() {
     }
     return (
         <div className="space-y-6">
-            <h1 className="text-2xl font-semibold">
-                {w('Hisobotlar', 'Отчёты', 'Reports')}
-            </h1>
-            <div className="flex flex-wrap gap-2 border-b border-neutral-200 pb-3">
-                {visible.map((r) => (
-                    <button
-                        key={r[0]}
-                        className={
-                            report === r[0]
-                                ? 'action-primary'
-                                : 'action-secondary'
-                        }
-                        onClick={() => setReport(r[0])}
-                    >
-                        {w(r[2], r[3], r[4])}
-                    </button>
-                ))}
-            </div>
-            <div className="flex flex-wrap items-end gap-3">
+            <header className="space-y-2">
+                <h1 className="glass-heading">{report === 'dashboard' ? w('Faoliyat sharhi', 'Обзор деятельности', 'Operations overview') : w('Hisobotlar', 'Отчёты', 'Reports')}</h1>
+                <p className="glass-subtitle">{w('Filiallar, mablag‘lar va e’tibor talab qiladigan ishlar.', 'Филиалы, финансы и задачи, требующие внимания.', 'Branches, finances and work that needs attention.')}</p>
+            </header>
+            <div className="glass-toolbar flex flex-wrap items-end gap-3 p-4">
+                <label className="grid min-w-0 flex-1 gap-1 text-sm">
+                    {w('Hisobot', 'Отчёт', 'Report')}
+                    <select className="min-w-0 rounded-lg border border-neutral-300 bg-white p-2" value={report} onChange={(e) => setReport(e.target.value)} disabled={visible.length === 0}>
+                        {visible.map((r) => <option key={r[0]} value={r[0]}>{w(r[2], r[3], r[4])}</option>)}
+                    </select>
+                </label>
+                <label className="grid min-w-0 flex-1 gap-1 text-sm">
+                    {label('branch_id')}
+                    <select className="min-w-0 rounded-lg border border-neutral-300 bg-white p-2" value={branch} onChange={(e) => setBranch(e.target.value)}>
+                        <option value="">{w('Barcha filiallar', 'Все филиалы', 'All branches')}</option>
+                        {rows(branches.data).map((b) => <option key={b.id} value={b.id}>{textValue(b.name)}</option>)}
+                    </select>
+                </label>
                 <label className="grid gap-1 text-sm">
                     {w('Boshlanish', 'С', 'From')}
                     <input
@@ -266,28 +265,11 @@ export function ReportsPage() {
                     {w('Chop etish', 'Печать', 'Print')}
                 </button>
             </div>
-            <label className="grid max-w-xs gap-1 text-sm">
-                {label('branch_id')}
-                <select
-                    className="rounded-lg border border-neutral-300 bg-white p-2"
-                    value={branch}
-                    onChange={(e) => setBranch(e.target.value)}
-                >
-                    <option value="">
-                        {w('Barcha filiallar', 'Все филиалы', 'All branches')}
-                    </option>
-                    {rows(branches.data).map((b) => (
-                        <option key={b.id} value={b.id}>
-                            {textValue(b.name)}
-                        </option>
-                    ))}
-                </select>
-            </label>
             <ErrorNotice error={q.error ?? download.error} />
             {q.isPending ? (
                 <Skeleton />
             ) : (
-                <section className="max-w-5xl rounded-xl border border-neutral-200 bg-white p-5">
+                <section className={'print-target ' + (report === 'dashboard' ? '' : 'glass-panel p-5')}>
                     {report === 'dashboard' &&
                     body &&
                     typeof body === 'object' ? (

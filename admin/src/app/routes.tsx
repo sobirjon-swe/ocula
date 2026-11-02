@@ -13,6 +13,7 @@ import { resources } from '@/features/workspace/resources'
 import { useT } from '@/lib/i18n'
 import { ApiError } from '@/lib/api/client'
 import { useSession } from '@/lib/session'
+import { primaryWorkspaceRoute } from '@/lib/navigation/home'
 function RequireAuth() {
     const t = useT(),
         token = useSession((s) => s.token),
@@ -40,15 +41,11 @@ function Permit({
     return p.includes(permission) ? children : <Navigate to="/" replace />
 }
 function Home() {
-    const p = useSession((s) => s.permissions)
+    const p = useSession((s) => s.permissions), roles = useSession((s) => s.user?.roles)
     return (
         <Navigate
             to={
-                p.includes('sales.order.create')
-                    ? '/pos'
-                    : p.includes('analytics.dashboard.view')
-                      ? '/reports'
-                      : '/work/' +
+                primaryWorkspaceRoute(p, roles ?? []) ?? '/work/' +
                         (
                             resources.find((r) => p.includes(r.permission))
                                 ?.path ?? 'bonus-entries'

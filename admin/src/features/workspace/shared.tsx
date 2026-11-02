@@ -477,7 +477,7 @@ export function DataTable({
     const label = useLabel(),
         w = useWords()
     return (
-        <div className="relative overflow-x-auto rounded-lg border border-neutral-200">
+        <div className="data-table">
             <table className="w-full text-left text-sm">
                 <thead className="bg-neutral-50">
                     <tr>

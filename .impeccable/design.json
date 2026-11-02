@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-02T05:05:03.401Z",
+  "title": "Design System: OPTIKA employee interface",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "primary",
+        "tonalRamp": [
+          "oklch(15% .08 255)",
+          "oklch(26% .08 255)",
+          "oklch(37% .08 255)",
+          "oklch(49% .08 255)",
+          "oklch(61% .08 255)",
+          "oklch(73% .08 255)",
+          "oklch(85% .08 255)",
+          "oklch(95% .08 255)"
+        ]
+      },
+      "primary-hover": {
+        "role": "primary",
+        "displayName": "primary hover",
+        "tonalRamp": [
+          "oklch(15% .08 255)",
+          "oklch(26% .08 255)",
+          "oklch(37% .08 255)",
+          "oklch(49% .08 255)",
+          "oklch(61% .08 255)",
+          "oklch(73% .08 255)",
+          "oklch(85% .08 255)",
+          "oklch(95% .08 255)"
+        ]
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "canvas",
+        "tonalRamp": [
+          "oklch(15% .015 255)",
+          "oklch(26% .015 255)",
+          "oklch(37% .015 255)",
+          "oklch(49% .015 255)",
+          "oklch(61% .015 255)",
+          "oklch(73% .015 255)",
+          "oklch(85% .015 255)",
+          "oklch(95% .015 255)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "ink",
+        "tonalRamp": [
+          "oklch(15% .015 255)",
+          "oklch(26% .015 255)",
+          "oklch(37% .015 255)",
+          "oklch(49% .015 255)",
+          "oklch(61% .015 255)",
+          "oklch(73% .015 255)",
+          "oklch(85% .015 255)",
+          "oklch(95% .015 255)"
+        ]
+      },
+      "secondary-ink": {
+        "role": "neutral",
+        "displayName": "secondary ink",
+        "tonalRamp": [
+          "oklch(15% .015 255)",
+          "oklch(26% .015 255)",
+          "oklch(37% .015 255)",
+          "oklch(49% .015 255)",
+          "oklch(61% .015 255)",
+          "oklch(73% .015 255)",
+          "oklch(85% .015 255)",
+          "oklch(95% .015 255)"
+        ]
+      },
+      "glass": {
+        "role": "neutral",
+        "displayName": "glass",
+        "tonalRamp": [
+          "oklch(15% .015 255)",
+          "oklch(26% .015 255)",
+          "oklch(37% .015 255)",
+          "oklch(49% .015 255)",
+          "oklch(61% .015 255)",
+          "oklch(73% .015 255)",
+          "oklch(85% .015 255)",
+          "oklch(95% .015 255)"
+        ]
+      },
+      "elevated": {
+        "role": "neutral",
+        "displayName": "elevated",
+        "tonalRamp": [
+          "oklch(15% .015 255)",
+          "oklch(26% .015 255)",
+          "oklch(37% .015 255)",
+          "oklch(49% .015 255)",
+          "oklch(61% .015 255)",
+          "oklch(73% .015 255)",
+          "oklch(85% .015 255)",
+          "oklch(95% .015 255)"
+        ]
+      },
+      "active-navigation": {
+        "role": "neutral",
+        "displayName": "active navigation",
+        "tonalRamp": [
+          "oklch(15% .015 255)",
+          "oklch(26% .015 255)",
+          "oklch(37% .015 255)",
+          "oklch(49% .015 255)",
+          "oklch(61% .015 255)",
+          "oklch(73% .015 255)",
+          "oklch(85% .015 255)",
+          "oklch(95% .015 255)"
+        ]
+      },
+      "solid-fallback": {
+        "role": "neutral",
+        "displayName": "solid fallback",
+        "tonalRamp": [
+          "oklch(15% .015 255)",
+          "oklch(26% .015 255)",
+          "oklch(37% .015 255)",
+          "oklch(49% .015 255)",
+          "oklch(61% .015 255)",
+          "oklch(73% .015 255)",
+          "oklch(85% .015 255)",
+          "oklch(95% .015 255)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Operational heading",
+        "purpose": "Page titles."
+      },
+      "body": {
+        "displayName": "Supporting body",
+        "purpose": "Operational supporting text."
+      },
+      "control": {
+        "displayName": "Control label",
+        "purpose": "Compact actions."
+      }
+    },
+    "shadows": [
+      {
+        "name": "glass-plane",
+        "value": "0 12px 32px -16px rgba(33,66,111,.24),inset 0 1px 0 rgba(255,255,255,.96)",
+        "purpose": "Shared glass surfaces."
+      },
+      {
+        "name": "rail",
+        "value": "0 18px 45px -28px #345d8d,inset 0 1px 0 #fff",
+        "purpose": "Floating rail."
+      }
+    ],
+    "motion": [
+      {
+        "name": "content-arrival",
+        "value": "opacity .28s cubic-bezier(.16,1,.3,1)",
+        "purpose": "Non-positional content arrival."
+      },
+      {
+        "name": "control-state",
+        "value": ".18s",
+        "purpose": "Color and highlight changes."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide-shell",
+        "value": "1700px"
+      },
+      {
+        "name": "drawer",
+        "value": "1180px"
+      },
+      {
+        "name": "pos-compact",
+        "value": "1150px"
+      },
+      {
+        "name": "widget-stack",
+        "value": "980px"
+      },
+      {
+        "name": "pos-stack",
+        "value": "900px"
+      },
+      {
+        "name": "phone",
+        "value": "640px"
+      },
+      {
+        "name": "pos-phone",
+        "value": "480px"
+      },
+      {
+        "name": "narrow-metrics",
+        "value": "340px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Commit an operational action.",
+      "html": "<button class=\"ds-control ds-primary\">Save changes</button>",
+      "css": ".ds-primary{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', ui-sans-serif, system-ui, sans-serif;font-size:13px;border:0;border-radius:11px;background:#2366db;color:white;padding:10px 16px;min-height:42px;font-weight:600;transition:background-color .18s}.ds-primary:hover{background:#1c50b2}.ds-control:focus-visible{outline:3px solid #2767cc;outline-offset:3px}"
+    },
+    {
+      "name": "Secondary action",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Review supporting work.",
+      "html": "<button class=\"ds-control ds-secondary\">Review</button>",
+      "css": ".ds-secondary{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', ui-sans-serif, system-ui, sans-serif;font-size:13px;border:0;border-radius:11px;background:rgba(255,255,255,.86);color:#344f70;padding:10px 16px;min-height:42px;box-shadow:inset 0 0 0 1px rgba(128,154,185,.28)}.ds-secondary:hover{background:#f1f7ff}.ds-control:focus-visible{outline:3px solid #2767cc;outline-offset:3px}"
+    },
+    {
+      "name": "Operational field",
+      "kind": "input",
+      "description": "Readable operational entry.",
+      "html": "<label class=\"ds-label\">Product search<input class=\"ds-control ds-field\" placeholder=\"Name or barcode\"></label>",
+      "css": ".ds-label{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', ui-sans-serif, system-ui, sans-serif;font-size:13px;display:grid;gap:8px;color:#172b46}.ds-field{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', ui-sans-serif, system-ui, sans-serif;font-size:13px;border:1px solid #c8d5e5;border-radius:10px;background:rgba(255,255,255,.88);color:#243d5d;min-height:42px;padding:0 12px}.ds-field::placeholder{color:#61738a}.ds-field:hover{border-color:#99aec7}.ds-control:focus-visible{outline:3px solid #2767cc;outline-offset:3px}"
+    },
+    {
+      "name": "Glass card",
+      "kind": "card",
+      "refersTo": "glass-card",
+      "description": "Intrinsic height operational container.",
+      "html": "<section class=\"ds-card\"><h2>Attention</h2><p>Nothing currently needs attention.</p></section>",
+      "css": ".ds-card{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', ui-sans-serif, system-ui, sans-serif;font-size:13px;padding:20px;border-radius:16px;color:#172b46;background:var(--glass-fill,rgba(255,255,255,.78));box-shadow:var(--glass-shadow,0 12px 32px -16px rgba(33,66,111,.24),inset 0 1px 0 rgba(255,255,255,.96));backdrop-filter:blur(20px) saturate(125%)}.ds-card h2{font-size:18px;font-weight:600}.ds-card p{color:#52647b}"
+    },
+    {
+      "name": "Active navigation",
+      "kind": "nav",
+      "description": "Current destination.",
+      "html": "<nav><a class=\"ds-control ds-nav\" href=\"#\" aria-current=\"page\">Point of sale</a></nav>",
+      "css": ".ds-nav{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', ui-sans-serif, system-ui, sans-serif;font-size:13px;display:flex;align-items:center;min-height:40px;padding:9px 12px;border-radius:11px;color:#194b9a;background:rgba(214,231,255,.86);text-decoration:none;font-weight:650;box-shadow:inset 0 1px 0 #fff,0 4px 9px -7px #4978b9}.ds-nav:hover{background:#d6e7ff}.ds-control:focus-visible{outline:3px solid #2767cc;outline-offset:3px}"
+    },
+    {
+      "name": "Stock chip",
+      "kind": "chip",
+      "description": "Compact POS stock quantity.",
+      "html": "<span class=\"ds-chip\">Branch 1 · 12</span>",
+      "css": ".ds-chip{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', ui-sans-serif, system-ui, sans-serif;font-size:13px;display:inline-flex;gap:5px;padding:3px 7px;border:1px solid #d6e3ee;border-radius:6px;background:#eef5fa;color:#36516c;font-size:12px;font-variant-numeric:tabular-nums}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Liquid Glass",
+    "overview": "Liquid Glass supports bright retail work through a cool canvas, translucent navigation planes and stable, opaque text. Depth belongs to the shell and operational containers; amounts, forms and tables remain readable and predictable.",
+    "keyCharacteristics": [
+      "Cool light canvas with blue actions",
+      "Soft reflections and directional shadows",
+      "Compact multilingual text with tabular amounts",
+      "Automatic responsive placement"
+    ],
+    "rules": [],
+    "dos": [
+      "Do keep amounts tabular and wrap long translated labels.",
+      "Do use actual API data and explicit empty states.",
+      "Do preserve keyboard focus and solid material fallbacks."
+    ],
+    "donts": [
+      "Don't animate the position of working controls.",
+      "Don't blur foreground text or use translucent text.",
+      "Don't imply drag-and-drop customization or grant permissions through layout."
+    ]
+  }
+}

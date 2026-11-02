@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
+import { Barcode, Package, Plus, ShoppingBag, Wallet } from 'lucide-react'
+import './pos.css'
 import { useMutation } from '@tanstack/react-query'
 import { api, idempotencyKey } from '@/lib/api/client'
 import { useSession } from '@/lib/session'
@@ -220,6 +222,10 @@ export function PosPage() {
         window.addEventListener('keydown', listener)
         return () => window.removeEventListener('keydown', listener)
     }, [])
+    const paymentLabel = (value: string) =>
+        value === 'cash' ? w('Naqd', 'Наличные', 'Cash')
+        : value === 'card' ? w('Karta', 'Карта', 'Card')
+        : value === 'transfer' ? w('O‘tkazma', 'Перевод', 'Transfer') : value
     const estimate = roundAmount(
         cartTotal(cart, discount),
         String(
@@ -228,12 +234,12 @@ export function PosPage() {
         ),
     )
     return (
-        <div className="space-y-5">
-            <div className="flex flex-wrap items-baseline justify-between gap-3">
-                <h1 className="text-2xl font-semibold">
+        <div className="pos-page space-y-5">
+            <div className="pos-header">
+                <h1 className="glass-heading">
                     {w('Savdo', 'Продажа', 'Point of sale')}
                 </h1>
-                <p className="text-sm text-neutral-500">
+                <p className="pos-shortcuts glass-subtitle">
                     F2 · {w('To‘lov', 'Оплата', 'Payment')} / Esc ·{' '}
                     {w('Tozalash', 'Очистить', 'Clear')} / F8 ·{' '}
                     {w('Rasmiylashtirish', 'Оформить', 'Checkout')}
@@ -248,14 +254,14 @@ export function PosPage() {
                     )}
                 </p>
             )}
-            <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_400px]">
-                <section className="space-y-4">
+            <div className="pos-layout">
+                <section className="pos-workarea glass-panel space-y-4">
                     <form
                         onSubmit={(e) => {
                             e.preventDefault()
                             void scan()
                         }}
-                        className="flex gap-2"
+                        className="pos-search"
                     >
                         <input
                             ref={input}
@@ -275,6 +281,7 @@ export function PosPage() {
                             className="min-w-0 flex-1 rounded-lg border border-neutral-300 bg-white px-3 py-3"
                         />
                         <button className="action-secondary">
+                            <Barcode size={18} aria-hidden="true" />
                             {w('Skanerlash', 'Сканировать', 'Scan')}
                         </button>
                     </form>
@@ -286,13 +293,13 @@ export function PosPage() {
                         }
                     />
                     {products.isPending && <Skeleton />}
-                    <div className="divide-y divide-neutral-200 rounded-lg border border-neutral-200 bg-white">
+                    <div className="pos-products">
                         {rows(products.data).map((variant) => (
                             <div
                                 key={variant.id}
-                                className="flex flex-wrap items-center justify-between gap-3 p-4"
+                                className="pos-product"
                             >
-                                <div className="space-y-1">
+                                <div className="pos-product-copy space-y-1">
                                     <div className="font-medium">
                                         {textValue(
                                             (variant.product as Row)?.name,
@@ -304,18 +311,16 @@ export function PosPage() {
                                             variant.optical_label ??
                                                 variant.barcode,
                                         )}{' '}
-                                        · {textValue(variant.current_price)} UZS
+                                        <span className="pos-price">{money(variant.current_price)}</span>
                                     </div>
-                                    <p className="text-sm tabular-nums">
-                                        {rows(variant.branch_balances)
-                                            .map(
-                                                (b) =>
-                                                    textValue(b.code) +
-                                                    ':' +
-                                                    textValue(b.quantity),
-                                            )
-                                            .join(' · ')}
-                                    </p>
+                                    <div className="pos-stock" aria-label={w('Qoldiq', 'Остаток', 'Stock')}>
+                                        {rows(variant.branch_balances).map((balance, index) => (
+                                            <span className="pos-stock-chip" key={String(balance.id ?? balance.code ?? index)}>
+                                                <Package size={13} aria-hidden="true" />
+                                                {textValue(balance.code)}: <strong>{textValue(balance.quantity)}</strong>
+                                            </span>
+                                        ))}
+                                    </div>
                                 </div>
                                 <button
                                     className="action-secondary"
@@ -328,6 +333,7 @@ export function PosPage() {
                                         )
                                     }
                                 >
+                                    <Plus size={16} aria-hidden="true" />
                                     {w('Qo‘shish', 'Добавить', 'Add')}
                                 </button>
                             </div>
@@ -400,10 +406,11 @@ export function PosPage() {
                         </details>
                     )}
                 </section>
-                <aside className="space-y-4 rounded-xl border border-neutral-200 bg-white p-5">
-                    <h2 className="text-lg font-semibold">
-                        {w('Savat', 'Корзина', 'Cart')}
-                    </h2>
+                <aside className="pos-checkout glass-panel space-y-4">
+                    <div className="pos-cart-heading">
+                        <h2><ShoppingBag size={20} aria-hidden="true" />{w('Savat', 'Корзина', 'Cart')}</h2>
+                        <span className="pos-cart-count">{cart.reduce((count, item) => count + item.quantity, 0)}</span>
+                    </div>
                     <label className="grid gap-2 text-sm">
                         {w(
                             'Mijoz · ism yoki telefon',
@@ -456,7 +463,7 @@ export function PosPage() {
                     {customerId && (
                         <p className="text-sm font-semibold text-red-700">
                             {w('Mijoz qarzi', 'Долг клиента', 'Customer debt')}:{' '}
-                            {textValue(
+                            {money(
                                 (selectedCustomer.data as { data?: Row })?.data
                                     ?.debt ??
                                     (selectedCustomer.data as { data?: Row })
@@ -547,11 +554,18 @@ export function PosPage() {
                             </label>
                         </div>
                     )}
-                    <div className="divide-y divide-neutral-100">
+                    <div className="pos-cart-items">
+                        {cart.length === 0 && (
+                            <div className="pos-empty-cart">
+                                <ShoppingBag size={28} aria-hidden="true" />
+                                <strong>{w('Savat bo‘sh', 'Корзина пуста', 'Your cart is empty')}</strong>
+                                <p>{w('Tovarni qidiring yoki shtrix-kodni skanerlang.', 'Найдите товар или отсканируйте штрихкод.', 'Search for a product or scan a barcode.')}</p>
+                            </div>
+                        )}
                         {cart.map((item, index) => (
                             <div
                                 key={item.kind + item.id + index}
-                                className="space-y-2 py-3"
+                                className="pos-cart-item space-y-2"
                             >
                                 <div className="text-sm font-medium">
                                     {item.name}
@@ -590,7 +604,7 @@ export function PosPage() {
                                         }
                                     />
                                     <span className="text-sm tabular-nums">
-                                        {item.price} × {item.quantity}
+                                        {money(item.price)} × {item.quantity}
                                     </span>
                                     <button
                                         className="text-sm text-red-700"
@@ -619,7 +633,7 @@ export function PosPage() {
                             onChange={(e) => setDiscount(e.target.value)}
                         />
                     </label>
-                    <p className="flex justify-between border-t pt-4 text-lg font-semibold">
+                    <p className="pos-total">
                         <span>
                             {w(
                                 'Taxminiy jami',
@@ -637,9 +651,9 @@ export function PosPage() {
                         )}
                     </p>
                     {type === 'quick' && (
-                        <div className="space-y-2 border-t pt-3">
+                        <div className="pos-payments space-y-2">
                             <h3 className="text-sm font-medium">
-                                {w('To‘lovlar', 'Оплата', 'Payments')}
+                                <Wallet size={16} aria-hidden="true" /> {w('To‘lovlar', 'Оплата', 'Payments')}
                             </h3>
                             {checkoutPayments.map((p, i) => (
                                 <div
@@ -647,7 +661,7 @@ export function PosPage() {
                                     key={i}
                                 >
                                     <span>
-                                        {p.method} · {p.amount}
+                                        {paymentLabel(p.method)} · {money(p.amount)}
                                     </span>
                                     <button
                                         onClick={() =>
@@ -687,7 +701,7 @@ export function PosPage() {
                                 >
                                     {['cash', 'card', 'transfer'].map((m) => (
                                         <option key={m} value={m}>
-                                            {m}
+                                            {paymentLabel(m)}
                                         </option>
                                     ))}
                                 </select>
@@ -728,15 +742,14 @@ export function PosPage() {
                 </aside>
             </div>
             {order && (
-                <section className="space-y-4 rounded-xl border border-neutral-200 bg-white p-5">
+                <section className="pos-order glass-panel space-y-4">
                     <h2 className="text-lg font-semibold">
                         {w(
                             'Buyurtma yaratildi',
                             'Заказ создан',
                             'Order created',
                         )}{' '}
-                        · {textValue(order.number)} · {textValue(order.total)}{' '}
-                        UZS
+                        · {textValue(order.number)} · {money(order.total)}
                     </h2>
                     <form
                         className="flex flex-wrap gap-3"
@@ -771,7 +784,7 @@ export function PosPage() {
                         >
                             {['cash', 'card', 'transfer'].map((m) => (
                                 <option key={m} value={m}>
-                                    {m}
+                                    {paymentLabel(m)}
                                 </option>
                             ))}
                         </select>
@@ -824,7 +837,7 @@ function Services({ onAdd }: { onAdd: (v: CartItem) => void }) {
                         })
                     }
                 >
-                    {textValue(s.name)} · {textValue(s.price)}
+                    {textValue(s.name)} · {money(s.price)}
                 </button>
             ))}
         </div>

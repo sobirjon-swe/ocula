@@ -170,6 +170,7 @@ test.describe('live API', () => {
                 failures.push(r.status() + ' ' + r.url())
         })
         await login(page, '+998901000001')
+        for (const group of await page.locator('nav details:not([open]) > summary').all()) await group.click()
         const links = await page
             .getByRole('navigation')
             .getByRole('link')

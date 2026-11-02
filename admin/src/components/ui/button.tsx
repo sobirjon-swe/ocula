@@ -6,9 +6,9 @@ type Variant = 'primary' | 'secondary' | 'ghost'
 type Size = 'sm' | 'md'
 
 const VARIANTS: Record<Variant, string> = {
-  primary: 'bg-brand-600 text-white hover:bg-brand-700 disabled:bg-brand-200',
+  primary: 'action-primary',
   secondary:
-    'bg-white text-neutral-800 ring-1 ring-neutral-300 ring-inset hover:bg-neutral-50 disabled:text-neutral-400',
+    'action-secondary',
   ghost: 'text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900',
 }
 

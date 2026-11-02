@@ -54,3 +54,8 @@ yarn-error.log
 
 # Claude Code
 /.claude
+
+# Local design review captures and generated comparison artifacts
+/.impeccable/review/
+/.impeccable/mocks/
+/.impeccable/build/

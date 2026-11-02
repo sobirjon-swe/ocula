@@ -183,7 +183,7 @@ export function WorkshopPage() {
                 {['queued', 'in_progress', 'done'].map((status) => (
                     <section
                         key={status}
-                        className="min-h-48 space-y-3 rounded-xl bg-neutral-100 p-3"
+                        className="glass-panel min-h-48 space-y-3 p-3"
                         onDragOver={(e) => e.preventDefault()}
                         onDrop={(e) => {
                             e.preventDefault()

@@ -22,6 +22,14 @@ Scope: all mandatory PROJECT.md modules; existing Laravel modular API, React emp
 Detailed employee workflows and browser checks: [EMPLOYEE-WORKFLOWS.md](EMPLOYEE-WORKFLOWS.md).
 Financial decisions: [FINANCIAL-RULES.md](FINANCIAL-RULES.md). Branch audit: [BRANCH-AUDIT-2026-10-30.md](BRANCH-AUDIT-2026-10-30.md).
 
+## Employee design update — 2026-11-02
+
+The user selected Liquid Glass as the employee application's primary visual system. PRODUCT.md, DESIGN.md and .impeccable/design.json record the confirmed direction and shipped tokens. A searchable, grouped glass navigation rail, unified controls/tables/login, responsive dashboard widgets and a separate sticky POS checkout replace the previous visual system. Phone figures use two columns, with a narrow-width fallback; widget placement follows viewport and permitted role tasks, not fabricated business data.
+
+Role homes now use actual roles plus permissions: management/accounting overview, seller POS, doctor queue, master workshop, warehouse stock and driver delivery. This accounts for the shared analytics grant across staff roles. A regression also fixes i18next's script-locale normalization so Uzbek field/login labels resolve correctly. Report printing retains the report body; the driver shell cache advances to v4 for the new UI.
+
+Verification: production build and ESLint pass; 15 unit checks, 12 mocked browser workflows and the production offline PWA scenario pass. Role/shared-permission and Uzbek-label regressions were observed failing before their fixes; print media visibility likewise failed then passed. Actual local director UI was inspected at desktop, tablet and phone widths, including long Russian/large-value layout checks. The mechanical design detector reported no findings. A fresh design review's two material items (phone metric density and report printing) were fixed and scored resolved. The UI changes do not alter backend financial/stock actions. Live scenarios that mutate local business data were not rerun for this visual change.
+
 ## Verification
 
 Final verification passed on PHP 8.4.27 and PostgreSQL 17.6 after dependency updates (Laravel 13.39.0): **525 backend tests, 1,859 assertions; zero failures/errors**. The complete suite was partitioned across four isolated databases (119/164/75/163 cases), plus the three root health cases and one production demo-seeder safety regression. No test partitions shared a database. Whole-backend PHPStan reports zero errors; whole-backend Pint check passes. Composer validation and locked security audit pass with no advisories.

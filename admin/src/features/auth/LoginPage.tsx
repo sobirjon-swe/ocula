@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Glasses } from 'lucide-react'
 import { Navigate } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import { Spinner } from '@/components/ui/feedback'
@@ -28,17 +29,23 @@ export function LoginPage() {
     const mutation = mode === 'pin' ? pinLogin : login,
         error = mutation.error instanceof ApiError ? mutation.error : null
     return (
-        <div className="flex min-h-screen items-center justify-center p-6">
-            <div className="w-full max-w-sm">
-                <div className="mb-8 text-center">
-                    <h1 className="text-2xl font-semibold tracking-tight">
+        <div className="login-shell">
+            <div className="login-frame glass-panel">
+                <div className="login-intro">
+                    <span className="brand-lens"><Glasses size={32} strokeWidth={1.6}/></span>
+                    <h1>OPTIKA</h1>
+                    <p>{w('Savdo, mijozlar va filialingizdagi kundalik ishlar — barchasi bir joyda.', 'Продажи, клиенты и ежедневная работа филиала — в одном месте.', 'Sales, customers and daily branch operations, together in one place.')}</p>
+                </div>
+                <div>
+                <div className="mb-6">
+                    <h2 className="text-2xl font-semibold tracking-tight">
                         {t('login.title')}
-                    </h1>
-                    <p className="mt-1 text-sm text-neutral-500">
+                    </h2>
+                    <p className="glass-subtitle mt-2">
                         {t('login.subtitle')}
                     </p>
                 </div>
-                <div className="mb-4 flex gap-2">
+                <div className="login-modes">
                     <button
                         className={
                             mode === 'password'
@@ -61,7 +68,7 @@ export function LoginPage() {
                     </button>
                 </div>
                 <form
-                    className="space-y-4 rounded-2xl bg-white p-6 ring-1 ring-neutral-200"
+                    className="login-form space-y-4"
                     onSubmit={(event) => {
                         event.preventDefault()
                         if (mode === 'pin') {
@@ -179,6 +186,7 @@ export function LoginPage() {
                             : t('login.submit')}
                     </Button>
                 </form>
+                </div>
             </div>
         </div>
     )

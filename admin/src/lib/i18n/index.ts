@@ -5,6 +5,7 @@ import { useSession } from '@/lib/session'
 import type { Locale } from '@/lib/api/types'
 
 import type { MessageKey, TranslatedLocale } from './messages'
+import { messages } from './messages'
 
 export type { MessageKey, TranslatedLocale } from './messages'
 export { messages } from './messages'
@@ -22,7 +23,7 @@ export function sourceLocale(locale: Locale): TranslatedLocale {
 }
 
 export function translate(locale: Locale, key: MessageKey): string {
-    const value = String(i18n.t(key, { lng: sourceLocale(locale) }))
+    const value = String(i18n.t(key, { lng: sourceLocale(locale), defaultValue: messages[sourceLocale(locale)][key] }))
     return locale === 'uz-cyrl' ? cyrillic(value) : value
 }
 
