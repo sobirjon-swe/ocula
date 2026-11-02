@@ -26,7 +26,7 @@ export function CheckInPage() {
     },
   })
   const visits = queue.data ?? []
-  return <div className="space-y-4 p-4 pb-24">
+  return <div className="customer-page space-y-5">
     <h1 className="text-xl font-semibold">{t('checkin.title')}</h1>
     <p className="text-sm text-neutral-600">{t('checkin.description')}</p>
     {queue.isPending && <LoadingBlock label={t('app.loading')} />}

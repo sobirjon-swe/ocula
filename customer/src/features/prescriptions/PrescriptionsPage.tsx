@@ -22,7 +22,7 @@ export function PrescriptionsPage() {
   const prescriptions = usePrescriptions(page)
 
   return (
-    <div className="space-y-4 p-4 pb-24">
+    <div className="customer-page space-y-5">
       <h1 className="text-xl font-semibold text-neutral-950">{t('prescriptions.title')}</h1>
 
       {prescriptions.isPending && <LoadingBlock label={t('app.loading')} />}
@@ -30,7 +30,7 @@ export function PrescriptionsPage() {
         <ErrorBlock error={prescriptions.error} onRetry={() => prescriptions.refetch()} />
       )}
       {prescriptions.data !== undefined && prescriptions.data.data.length === 0 && (
-        <p className="text-sm text-neutral-500">{t('prescriptions.empty')}</p>
+        <p className="customer-empty">{t('prescriptions.empty')}</p>
       )}
 
       <div className="space-y-4">
@@ -49,7 +49,7 @@ function PrescriptionCard({ prescription }: { prescription: Prescription }) {
   function image() { return prescriptionImage(prescription, { title: t('prescriptions.title'), valid: t('prescriptions.validUntil'), expired: t('prescriptions.expired'), near:t('prescriptions.pdNear'), prism:t('prescriptions.prism') }) }
 
   return (
-    <div className="overflow-hidden rounded-2xl bg-gradient-to-br from-brand-600 to-brand-700 text-white shadow-lg">
+    <div className="customer-rx overflow-hidden text-white">
       <div className="flex items-start justify-between p-5 pb-3">
         <div>
           <div className="text-xs font-medium tracking-wide text-brand-100 uppercase">OPTIKA</div>

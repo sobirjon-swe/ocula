@@ -23,7 +23,7 @@ export function DeliveryConfirmPage() {
 
   if (!Number.isSafeInteger(id) || id < 1) {
     return (
-      <div className="p-4">
+      <div className="customer-page">
         <ErrorBlock error={new Error(t('delivery.error'))} />
       </div>
     )
@@ -32,8 +32,8 @@ export function DeliveryConfirmPage() {
   const result = confirm.data ?? dispute.data
 
   return (
-    <div className="flex min-h-full flex-col items-center justify-center gap-6 p-6 text-center">
-      <h1 className="text-lg font-semibold text-neutral-950">{t('delivery.title')}</h1>
+    <div className="customer-delivery flex flex-col items-center justify-center gap-6 text-center">
+      <h1 className="text-3xl font-bold tracking-tight text-neutral-950">{t('delivery.title')}</h1>
 
       {result === undefined ? (
         <>

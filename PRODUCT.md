@@ -18,7 +18,7 @@ Employee SPA at admin/, customer PWA at customer/, public site at landing/. Loca
 Four locales: Uzbek Latin, derived Cyrillic, Russian and English. Maintain keyboard use, readable operational data, touch targets, reduced motion/transparency fallbacks, offline driver operations and existing transactional/idempotent APIs.
 
 ## Brand Commitments
-OPTIKA product name. On 2026-11-02 the user explicitly rejected the old employee UI and requested Liquid Glass as the main design with automatic widget arrangement. Scope begins with the employee app. Automatic arrangement means role-appropriate landing surfaces and responsive widget placement; no unsupported drag-and-drop customization is implied.
+OPTIKA product name. On 2026-11-02 the user requested Liquid Glass with automatic widget arrangement, then rejected the first rendition as too simple and dated. The confirmed scope is now employee app, customer cabinet and every public page in one brighter, contemporary family. Automatic arrangement means role-appropriate home surfaces and responsive widget placement; no unsupported drag-and-drop customization is implied.
 
 ## Evidence on Hand
 docs/PROJECT.md, docs/IMPLEMENTATION-STATUS.md and docs/EMPLOYEE-WORKFLOWS.md. Real local APIs and sample data are available. Do not invent sales history, trends or business claims to decorate empty dashboards.

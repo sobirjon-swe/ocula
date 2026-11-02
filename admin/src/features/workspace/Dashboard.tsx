@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { ArrowUpRight, CircleCheck, Clock3, ReceiptText, Wallet } from 'lucide-react'
 import { useLabel, useWords } from './copy'
 import { money } from './money'
 import { DataTable, rows, textValue, type Row } from './shared'
@@ -8,6 +9,7 @@ export function Dashboard({ data }: { data: Record<string, unknown> }) {
     const attention = rows(data.attention), branches = rows(data.branch_ranking)
     const elapsed = Number(data.month_elapsed_percent)
     const metrics = ['cash_net_today', 'net_profit_today', 'total_debt', 'overdue_orders']
+    const metricIcons = [Wallet, ArrowUpRight, ReceiptText, Clock3]
     function target(href: unknown) {
         const path = String(href ?? '/reports')
         if (['/orders', '/debts', '/transfers', '/shifts', '/lost-sales', '/products'].includes(path)) return '/work' + path
@@ -19,15 +21,15 @@ export function Dashboard({ data }: { data: Record<string, unknown> }) {
     }
     return (
         <div className="space-y-6">
-            <dl className="dashboard-metrics glass-panel grid grid-cols-2 gap-5 p-5 xl:grid-cols-4">
-                {metrics.map((key, index) => (
-                    <div key={key} className="min-w-0 space-y-3 px-2">
-                        <dt className="text-sm text-neutral-600">{label(key)}</dt>
+            <dl className="dashboard-metrics grid grid-cols-2 gap-4 xl:grid-cols-4">
+                {metrics.map((key, index) => { const Icon = metricIcons[index]; return (
+                    <div key={key} className="metric-plane ui-glass">
+                        <dt><span className={'metric-icon metric-icon-' + index}><Icon size={19}/></span><span>{label(key)}</span></dt>
                         <dd className={`break-words text-2xl font-semibold tabular-nums ${index > 1 ? 'text-amber-800' : 'text-brand-900'}`}>
                             {key === 'overdue_orders' ? textValue(data[key]) : money(data[key])}
                         </dd>
                     </div>
-                ))}
+                )})}
             </dl>
             <div className="widget-grid">
                 <section className="widget widget-wide glass-panel p-5">
@@ -50,7 +52,7 @@ export function Dashboard({ data }: { data: Record<string, unknown> }) {
                             </li>
                         ))}
                     </ul>
-                    {attention.length === 0 && <p className="py-6 text-sm text-neutral-600">{w('E’tibor talab qiladigan holat yo‘q.', 'Нет ситуаций, требующих внимания.', 'Nothing currently needs attention.')}</p>}
+                    {attention.length === 0 && <div className="attention-clear"><span><CircleCheck size={27}/></span><p>{w('E’tibor talab qiladigan holat yo‘q.', 'Нет ситуаций, требующих внимания.', 'Nothing currently needs attention.')}</p></div>}
                 </section>
                 <section className="widget widget-side glass-panel space-y-5 p-5">
                     <h2 className="text-lg font-semibold">{w('Moliyaviy majburiyatlar', 'Финансовые обязательства', 'Financial obligations')}</h2>

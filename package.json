@@ -2,6 +2,8 @@
   "name": "optika",
   "private": true,
   "scripts": {
+    "design:sync": "node scripts/sync-design.mjs",
+    "design:check": "node scripts/sync-design.mjs --check",
     "install:frontends": "npm ci --prefix admin && npm ci --prefix customer && npm ci --prefix landing",
     "build": "npm run build --prefix admin && npm run build --prefix customer && npm run build --prefix landing",
     "lint": "npm run lint --prefix admin && npm run lint --prefix customer && npm run lint --prefix landing",

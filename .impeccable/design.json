@@ -1,206 +1,240 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-02T05:05:03.401Z",
-  "title": "Design System: OPTIKA employee interface",
+  "generatedAt": "2026-11-02T05:44:50.977Z",
+  "title": "Design System: OPTIKA Prismatic Liquid Glass",
   "extensions": {
     "colorMeta": {
       "primary": {
         "role": "primary",
         "displayName": "primary",
         "tonalRamp": [
-          "oklch(15% .08 255)",
-          "oklch(26% .08 255)",
-          "oklch(37% .08 255)",
-          "oklch(49% .08 255)",
-          "oklch(61% .08 255)",
-          "oklch(73% .08 255)",
-          "oklch(85% .08 255)",
-          "oklch(95% .08 255)"
+          "oklch(15% 0.025 260)",
+          "oklch(26% 0.055 260)",
+          "oklch(37% 0.08 260)",
+          "oklch(49% 0.1 260)",
+          "oklch(61% 0.1 260)",
+          "oklch(73% 0.08 260)",
+          "oklch(85% 0.05 260)",
+          "oklch(95% 0.02 260)"
         ]
       },
       "primary-hover": {
         "role": "primary",
         "displayName": "primary hover",
         "tonalRamp": [
-          "oklch(15% .08 255)",
-          "oklch(26% .08 255)",
-          "oklch(37% .08 255)",
-          "oklch(49% .08 255)",
-          "oklch(61% .08 255)",
-          "oklch(73% .08 255)",
-          "oklch(85% .08 255)",
-          "oklch(95% .08 255)"
+          "oklch(15% 0.025 260)",
+          "oklch(26% 0.055 260)",
+          "oklch(37% 0.08 260)",
+          "oklch(49% 0.1 260)",
+          "oklch(61% 0.1 260)",
+          "oklch(73% 0.08 260)",
+          "oklch(85% 0.05 260)",
+          "oklch(95% 0.02 260)"
+        ]
+      },
+      "cyan": {
+        "role": "secondary",
+        "displayName": "cyan",
+        "tonalRamp": [
+          "oklch(15% 0.025 195)",
+          "oklch(26% 0.055 195)",
+          "oklch(37% 0.08 195)",
+          "oklch(49% 0.1 195)",
+          "oklch(61% 0.1 195)",
+          "oklch(73% 0.08 195)",
+          "oklch(85% 0.05 195)",
+          "oklch(95% 0.02 195)"
+        ]
+      },
+      "peach": {
+        "role": "secondary",
+        "displayName": "peach",
+        "tonalRamp": [
+          "oklch(15% 0.025 55)",
+          "oklch(26% 0.055 55)",
+          "oklch(37% 0.08 55)",
+          "oklch(49% 0.1 55)",
+          "oklch(61% 0.1 55)",
+          "oklch(73% 0.08 55)",
+          "oklch(85% 0.05 55)",
+          "oklch(95% 0.02 55)"
         ]
       },
       "canvas": {
         "role": "neutral",
         "displayName": "canvas",
         "tonalRamp": [
-          "oklch(15% .015 255)",
-          "oklch(26% .015 255)",
-          "oklch(37% .015 255)",
-          "oklch(49% .015 255)",
-          "oklch(61% .015 255)",
-          "oklch(73% .015 255)",
-          "oklch(85% .015 255)",
-          "oklch(95% .015 255)"
+          "oklch(15% 0.025 260)",
+          "oklch(26% 0.055 260)",
+          "oklch(37% 0.08 260)",
+          "oklch(49% 0.1 260)",
+          "oklch(61% 0.1 260)",
+          "oklch(73% 0.08 260)",
+          "oklch(85% 0.05 260)",
+          "oklch(95% 0.02 260)"
         ]
       },
       "ink": {
         "role": "neutral",
         "displayName": "ink",
         "tonalRamp": [
-          "oklch(15% .015 255)",
-          "oklch(26% .015 255)",
-          "oklch(37% .015 255)",
-          "oklch(49% .015 255)",
-          "oklch(61% .015 255)",
-          "oklch(73% .015 255)",
-          "oklch(85% .015 255)",
-          "oklch(95% .015 255)"
+          "oklch(15% 0.025 260)",
+          "oklch(26% 0.055 260)",
+          "oklch(37% 0.08 260)",
+          "oklch(49% 0.1 260)",
+          "oklch(61% 0.1 260)",
+          "oklch(73% 0.08 260)",
+          "oklch(85% 0.05 260)",
+          "oklch(95% 0.02 260)"
         ]
       },
-      "secondary-ink": {
+      "muted": {
         "role": "neutral",
-        "displayName": "secondary ink",
+        "displayName": "muted",
         "tonalRamp": [
-          "oklch(15% .015 255)",
-          "oklch(26% .015 255)",
-          "oklch(37% .015 255)",
-          "oklch(49% .015 255)",
-          "oklch(61% .015 255)",
-          "oklch(73% .015 255)",
-          "oklch(85% .015 255)",
-          "oklch(95% .015 255)"
+          "oklch(15% 0.025 260)",
+          "oklch(26% 0.055 260)",
+          "oklch(37% 0.08 260)",
+          "oklch(49% 0.1 260)",
+          "oklch(61% 0.1 260)",
+          "oklch(73% 0.08 260)",
+          "oklch(85% 0.05 260)",
+          "oklch(95% 0.02 260)"
+        ]
+      },
+      "navy": {
+        "role": "neutral",
+        "displayName": "navy",
+        "tonalRamp": [
+          "oklch(15% 0.025 260)",
+          "oklch(26% 0.055 260)",
+          "oklch(37% 0.08 260)",
+          "oklch(49% 0.1 260)",
+          "oklch(61% 0.1 260)",
+          "oklch(73% 0.08 260)",
+          "oklch(85% 0.05 260)",
+          "oklch(95% 0.02 260)"
         ]
       },
       "glass": {
         "role": "neutral",
         "displayName": "glass",
         "tonalRamp": [
-          "oklch(15% .015 255)",
-          "oklch(26% .015 255)",
-          "oklch(37% .015 255)",
-          "oklch(49% .015 255)",
-          "oklch(61% .015 255)",
-          "oklch(73% .015 255)",
-          "oklch(85% .015 255)",
-          "oklch(95% .015 255)"
+          "oklch(15% 0.025 260)",
+          "oklch(26% 0.055 260)",
+          "oklch(37% 0.08 260)",
+          "oklch(49% 0.1 260)",
+          "oklch(61% 0.1 260)",
+          "oklch(73% 0.08 260)",
+          "oklch(85% 0.05 260)",
+          "oklch(95% 0.02 260)"
         ]
       },
-      "elevated": {
+      "glass-strong": {
         "role": "neutral",
-        "displayName": "elevated",
+        "displayName": "glass strong",
         "tonalRamp": [
-          "oklch(15% .015 255)",
-          "oklch(26% .015 255)",
-          "oklch(37% .015 255)",
-          "oklch(49% .015 255)",
-          "oklch(61% .015 255)",
-          "oklch(73% .015 255)",
-          "oklch(85% .015 255)",
-          "oklch(95% .015 255)"
+          "oklch(15% 0.025 260)",
+          "oklch(26% 0.055 260)",
+          "oklch(37% 0.08 260)",
+          "oklch(49% 0.1 260)",
+          "oklch(61% 0.1 260)",
+          "oklch(73% 0.08 260)",
+          "oklch(85% 0.05 260)",
+          "oklch(95% 0.02 260)"
         ]
       },
-      "active-navigation": {
+      "edge": {
         "role": "neutral",
-        "displayName": "active navigation",
+        "displayName": "edge",
         "tonalRamp": [
-          "oklch(15% .015 255)",
-          "oklch(26% .015 255)",
-          "oklch(37% .015 255)",
-          "oklch(49% .015 255)",
-          "oklch(61% .015 255)",
-          "oklch(73% .015 255)",
-          "oklch(85% .015 255)",
-          "oklch(95% .015 255)"
+          "oklch(15% 0.025 260)",
+          "oklch(26% 0.055 260)",
+          "oklch(37% 0.08 260)",
+          "oklch(49% 0.1 260)",
+          "oklch(61% 0.1 260)",
+          "oklch(73% 0.08 260)",
+          "oklch(85% 0.05 260)",
+          "oklch(95% 0.02 260)"
         ]
       },
       "solid-fallback": {
         "role": "neutral",
         "displayName": "solid fallback",
         "tonalRamp": [
-          "oklch(15% .015 255)",
-          "oklch(26% .015 255)",
-          "oklch(37% .015 255)",
-          "oklch(49% .015 255)",
-          "oklch(61% .015 255)",
-          "oklch(73% .015 255)",
-          "oklch(85% .015 255)",
-          "oklch(95% .015 255)"
+          "oklch(15% 0.025 260)",
+          "oklch(26% 0.055 260)",
+          "oklch(37% 0.08 260)",
+          "oklch(49% 0.1 260)",
+          "oklch(61% 0.1 260)",
+          "oklch(73% 0.08 260)",
+          "oklch(85% 0.05 260)",
+          "oklch(95% 0.02 260)"
         ]
       }
     },
     "typographyMeta": {
+      "display": {
+        "displayName": "Public display",
+        "purpose": "Manrope public headings and brand."
+      },
       "headline": {
-        "displayName": "Operational heading",
-        "purpose": "Page titles."
+        "displayName": "Operational headline",
+        "purpose": "Employee page headings."
       },
       "body": {
-        "displayName": "Supporting body",
-        "purpose": "Operational supporting text."
-      },
-      "control": {
-        "displayName": "Control label",
-        "purpose": "Compact actions."
+        "displayName": "Body",
+        "purpose": "System typography for readable content."
       }
     },
     "shadows": [
       {
-        "name": "glass-plane",
-        "value": "0 12px 32px -16px rgba(33,66,111,.24),inset 0 1px 0 rgba(255,255,255,.96)",
-        "purpose": "Shared glass surfaces."
+        "name": "light-plane",
+        "value": "0 18px 48px -28px rgba(28,60,122,.38), inset 0 1px 0 rgba(255,255,255,.94)",
+        "purpose": "Shared light material."
       },
       {
-        "name": "rail",
-        "value": "0 18px 45px -28px #345d8d,inset 0 1px 0 #fff",
-        "purpose": "Floating rail."
+        "name": "navy-plane",
+        "value": "0 22px 52px -28px rgba(17,38,77,.5),inset 0 1px 0 rgba(255,255,255,.2)",
+        "purpose": "Dark navigation material."
       }
     ],
     "motion": [
       {
-        "name": "content-arrival",
-        "value": "opacity .28s cubic-bezier(.16,1,.3,1)",
-        "purpose": "Non-positional content arrival."
-      },
-      {
         "name": "control-state",
         "value": ".18s",
-        "purpose": "Color and highlight changes."
+        "purpose": "Color and shadow state changes."
+      },
+      {
+        "name": "content-arrival",
+        "value": "opacity .28s cubic-bezier(.16,1,.3,1)",
+        "purpose": "Employee content arrival; reduced motion disables it."
       }
     ],
     "breakpoints": [
       {
-        "name": "wide-shell",
-        "value": "1700px"
-      },
-      {
-        "name": "drawer",
+        "name": "employee-drawer",
         "value": "1180px"
       },
       {
-        "name": "pos-compact",
-        "value": "1150px"
-      },
-      {
-        "name": "widget-stack",
+        "name": "employee-widgets",
         "value": "980px"
       },
       {
-        "name": "pos-stack",
-        "value": "900px"
-      },
-      {
-        "name": "phone",
+        "name": "employee-phone",
         "value": "640px"
       },
       {
-        "name": "pos-phone",
-        "value": "480px"
+        "name": "public-services",
+        "value": "1000px"
       },
       {
-        "name": "narrow-metrics",
-        "value": "340px"
+        "name": "public-phone",
+        "value": "700px"
+      },
+      {
+        "name": "customer-narrow",
+        "value": "380px"
       }
     ]
   },
@@ -209,67 +243,75 @@
       "name": "Primary action",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Commit an operational action.",
-      "html": "<button class=\"ds-control ds-primary\">Save changes</button>",
-      "css": ".ds-primary{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', ui-sans-serif, system-ui, sans-serif;font-size:13px;border:0;border-radius:11px;background:#2366db;color:white;padding:10px 16px;min-height:42px;font-weight:600;transition:background-color .18s}.ds-primary:hover{background:#1c50b2}.ds-control:focus-visible{outline:3px solid #2767cc;outline-offset:3px}"
+      "description": "Shared family action, with hover, focus and disabled states.",
+      "html": "<button class=\"ds-control ds-button\">Continue</button>",
+      "css": ".ds-button{font-family:var(--ui-font,-apple-system, BlinkMacSystemFont, 'Segoe UI Variable', 'Segoe UI', ui-sans-serif, system-ui, sans-serif);font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:12px 20px;border:0;border-radius:var(--ui-control-radius,14px);font-weight:650;line-height:1.35;color:#fff;background:linear-gradient(145deg,#347cff,#1851e5);box-shadow:0 8px 18px -10px #235cdb,inset 0 1px 0 rgba(255,255,255,.3);transition:background-color .18s,box-shadow .18s}.ds-button:hover{background:var(--ui-primary-hover,#174bc5)}.ds-button:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}.ds-control:focus-visible{outline:3px solid var(--ui-primary,#215ff4);outline-offset:4px}@media(prefers-reduced-motion:reduce){.ds-button{transition:none}}"
     },
     {
       "name": "Secondary action",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Review supporting work.",
-      "html": "<button class=\"ds-control ds-secondary\">Review</button>",
-      "css": ".ds-secondary{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', ui-sans-serif, system-ui, sans-serif;font-size:13px;border:0;border-radius:11px;background:rgba(255,255,255,.86);color:#344f70;padding:10px 16px;min-height:42px;box-shadow:inset 0 0 0 1px rgba(128,154,185,.28)}.ds-secondary:hover{background:#f1f7ff}.ds-control:focus-visible{outline:3px solid #2767cc;outline-offset:3px}"
+      "description": "Shared family action, with hover, focus and disabled states.",
+      "html": "<button class=\"ds-control ds-button\">View details</button>",
+      "css": ".ds-button{font-family:var(--ui-font,-apple-system, BlinkMacSystemFont, 'Segoe UI Variable', 'Segoe UI', ui-sans-serif, system-ui, sans-serif);font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:12px 20px;border:0;border-radius:var(--ui-control-radius,14px);font-weight:650;line-height:1.35;color:var(--ui-ink,#122343);background:rgba(255,255,255,.86);box-shadow:inset 0 0 0 1px rgba(107,139,185,.22),0 6px 15px -12px #375b94;transition:background-color .18s,box-shadow .18s}.ds-button:hover{background:#f1f6ff}.ds-button:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}.ds-control:focus-visible{outline:3px solid var(--ui-primary,#215ff4);outline-offset:4px}@media(prefers-reduced-motion:reduce){.ds-button{transition:none}}"
     },
     {
-      "name": "Operational field",
+      "name": "Booking field",
       "kind": "input",
-      "description": "Readable operational entry.",
-      "html": "<label class=\"ds-label\">Product search<input class=\"ds-control ds-field\" placeholder=\"Name or barcode\"></label>",
-      "css": ".ds-label{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', ui-sans-serif, system-ui, sans-serif;font-size:13px;display:grid;gap:8px;color:#172b46}.ds-field{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', ui-sans-serif, system-ui, sans-serif;font-size:13px;border:1px solid #c8d5e5;border-radius:10px;background:rgba(255,255,255,.88);color:#243d5d;min-height:42px;padding:0 12px}.ds-field::placeholder{color:#61738a}.ds-field:hover{border-color:#99aec7}.ds-control:focus-visible{outline:3px solid #2767cc;outline-offset:3px}"
+      "description": "Public booking native input.",
+      "html": "<label class=\"ds-label\">Name<input class=\"ds-control ds-field\" placeholder=\"Your name\"></label>",
+      "css": ".ds-label{font-family:var(--ui-font,-apple-system, BlinkMacSystemFont, 'Segoe UI Variable', 'Segoe UI', ui-sans-serif, system-ui, sans-serif);font-size:14px;display:grid;gap:9px;color:var(--ui-ink,#122343)}.ds-field{font-family:var(--ui-font,-apple-system, BlinkMacSystemFont, 'Segoe UI Variable', 'Segoe UI', ui-sans-serif, system-ui, sans-serif);font-size:14px;background:#f8faff;border:1px solid #cddbee;border-radius:var(--ui-control-radius,14px);padding:13px 14px;min-height:48px;font-size:16px;color:var(--ui-ink,#122343)}.ds-field:hover{border-color:#819ed4}.ds-field:focus{border-color:var(--ui-primary,#215ff4)}.ds-control:focus-visible{outline:3px solid var(--ui-primary,#215ff4);outline-offset:4px}"
     },
     {
-      "name": "Glass card",
+      "name": "Glass plane",
       "kind": "card",
       "refersTo": "glass-card",
-      "description": "Intrinsic height operational container.",
-      "html": "<section class=\"ds-card\"><h2>Attention</h2><p>Nothing currently needs attention.</p></section>",
-      "css": ".ds-card{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', ui-sans-serif, system-ui, sans-serif;font-size:13px;padding:20px;border-radius:16px;color:#172b46;background:var(--glass-fill,rgba(255,255,255,.78));box-shadow:var(--glass-shadow,0 12px 32px -16px rgba(33,66,111,.24),inset 0 1px 0 rgba(255,255,255,.96));backdrop-filter:blur(20px) saturate(125%)}.ds-card h2{font-size:18px;font-weight:600}.ds-card p{color:#52647b}"
+      "description": "Readable family content plane.",
+      "html": "<section class=\"ds-card\"><h2>Details</h2><p>Your information appears here.</p></section>",
+      "css": ".ds-card{font-family:var(--ui-font,-apple-system, BlinkMacSystemFont, 'Segoe UI Variable', 'Segoe UI', ui-sans-serif, system-ui, sans-serif);font-size:14px;padding:24px;color:var(--ui-ink,#122343);background:var(--ui-glass,rgba(255,255,255,.76));border-radius:var(--ui-radius,24px);box-shadow:var(--ui-shadow,0 18px 48px -28px rgba(28,60,122,.38),inset 0 1px 0 rgba(255,255,255,.94));backdrop-filter:blur(24px) saturate(150%)}.ds-card h2{font-size:18px}.ds-card p{color:var(--ui-muted,#50647e);line-height:1.6}@media(prefers-reduced-transparency:reduce){.ds-card{background:#f8fbff;backdrop-filter:none}}"
     },
     {
-      "name": "Active navigation",
+      "name": "Active employee navigation",
       "kind": "nav",
-      "description": "Current destination.",
-      "html": "<nav><a class=\"ds-control ds-nav\" href=\"#\" aria-current=\"page\">Point of sale</a></nav>",
-      "css": ".ds-nav{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', ui-sans-serif, system-ui, sans-serif;font-size:13px;display:flex;align-items:center;min-height:40px;padding:9px 12px;border-radius:11px;color:#194b9a;background:rgba(214,231,255,.86);text-decoration:none;font-weight:650;box-shadow:inset 0 1px 0 #fff,0 4px 9px -7px #4978b9}.ds-nav:hover{background:#d6e7ff}.ds-control:focus-visible{outline:3px solid #2767cc;outline-offset:3px}"
+      "description": "Cobalt current destination on navy navigation.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-control ds-current\" href=\"#\" aria-current=\"page\">Workspace</a></nav>",
+      "css": ".ds-nav{font-family:var(--ui-font,-apple-system, BlinkMacSystemFont, 'Segoe UI Variable', 'Segoe UI', ui-sans-serif, system-ui, sans-serif);font-size:14px;padding:12px;background:var(--ui-nav-fill,linear-gradient(155deg,rgba(25,50,91,.96),rgba(14,28,55,.94)));border-radius:24px}.ds-current{display:flex;min-height:40px;padding:9px 12px;border-radius:11px;color:white;background:linear-gradient(110deg,#2e70fa,#1d58dc);text-decoration:none;font-weight:650;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 20px -12px #020d2f}.ds-current:hover{filter:brightness(1.08)}.ds-control:focus-visible{outline:3px solid var(--ui-primary,#215ff4);outline-offset:4px}.ds-nav .ds-control:focus-visible{outline-color:var(--ui-cyan,#70e2ed)}"
     },
     {
       "name": "Stock chip",
       "kind": "chip",
-      "description": "Compact POS stock quantity.",
+      "description": "Compact tabular stock data retained for POS.",
       "html": "<span class=\"ds-chip\">Branch 1 · 12</span>",
-      "css": ".ds-chip{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', ui-sans-serif, system-ui, sans-serif;font-size:13px;display:inline-flex;gap:5px;padding:3px 7px;border:1px solid #d6e3ee;border-radius:6px;background:#eef5fa;color:#36516c;font-size:12px;font-variant-numeric:tabular-nums}"
+      "css": ".ds-chip{font-family:var(--ui-font,-apple-system, BlinkMacSystemFont, 'Segoe UI Variable', 'Segoe UI', ui-sans-serif, system-ui, sans-serif);font-size:14px;display:inline-flex;gap:5px;padding:3px 7px;border:1px solid #d6e3ee;border-radius:6px;background:#eef5fa;color:#36516c;font-size:12px;font-variant-numeric:tabular-nums}"
     }
   ],
   "narrative": {
-    "northStar": "Liquid Glass",
-    "overview": "Liquid Glass supports bright retail work through a cool canvas, translucent navigation planes and stable, opaque text. Depth belongs to the shell and operational containers; amounts, forms and tables remain readable and predictable.",
+    "northStar": "Prismatic Liquid Glass",
+    "overview": "OPTIKA uses luminous cobalt and cyan regions, deep navy navigation and readable white glass planes. Reflected edges and optical lens forms give the family its contemporary character; warm peach is a small counterpoint. This replaces the first rendition rejected by the user as simple and dated. Employee work, customer care and public discovery share one material vocabulary, with expression scaled to the task.",
     "keyCharacteristics": [
-      "Cool light canvas with blue actions",
-      "Soft reflections and directional shadows",
-      "Compact multilingual text with tabular amounts",
-      "Automatic responsive placement"
+      "Bright cobalt/cyan atmosphere against deep navy navigation",
+      "White glass planes with inset reflections and directional shadows",
+      "Stable opaque text, tabular figures and familiar controls",
+      "Responsive composition across employee, customer and public surfaces"
     ],
-    "rules": [],
+    "rules": [
+      {
+        "name": "The Shared Ground Rule",
+        "body": "Keep cobalt, cyan, navy and white glass recognizable across all three applications; vary composition for each task rather than creating another palette.",
+        "section": "colors"
+      }
+    ],
     "dos": [
-      "Do keep amounts tabular and wrap long translated labels.",
-      "Do use actual API data and explicit empty states.",
-      "Do preserve keyboard focus and solid material fallbacks."
+      "Do keep the shared cobalt/cyan/navy material recognizable across all three applications.",
+      "Do keep operational text opaque, amounts tabular and translated labels able to wrap.",
+      "Do preserve keyboard focus, safe areas and reduced-motion/transparency fallbacks.",
+      "Do show actual API data and honest empty states."
     ],
     "donts": [
-      "Don't animate the position of working controls.",
-      "Don't blur foreground text or use translucent text.",
-      "Don't imply drag-and-drop customization or grant permissions through layout."
+      "Don't restore the rejected pale visual world.",
+      "Don't blur foreground text or animate the position of working controls.",
+      "Don't invent business claims, sales history or drag-and-drop customization.",
+      "Don't hand-edit generated theme copies."
     ]
   }
 }

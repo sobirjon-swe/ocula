@@ -20,12 +20,12 @@ export function AppLayout() {
   const t = useT()
 
   return (
-    <div className="flex min-h-full flex-col">
-      <main className="flex-1 overflow-y-auto">
+    <div className="customer-shell flex flex-col">
+      <div className="customer-brand"><Glasses aria-hidden /><strong>OPTIKA<span>.</span></strong></div><main className="flex-1">
         <Outlet />
       </main>
 
-      <nav className="fixed inset-x-0 bottom-0 flex border-t border-neutral-200 bg-white pb-[env(safe-area-inset-bottom)]">
+      <nav className="customer-nav ui-glass-dark">
         {NAV.map(({ to, icon: Icon, label, end }) => (
           <NavLink
             key={to}
@@ -33,8 +33,8 @@ export function AppLayout() {
             end={end}
             className={({ isActive }) =>
               cn(
-                'flex flex-1 flex-col items-center gap-1 py-2.5 text-xs font-medium transition-colors',
-                isActive ? 'text-brand-600' : 'text-neutral-400',
+                'customer-tab transition-colors',
+                isActive ? 'is-active' : '',
               )
             }
           >

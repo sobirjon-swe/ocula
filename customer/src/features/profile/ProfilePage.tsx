@@ -26,7 +26,7 @@ export function ProfilePage() {
   }
 
   return (
-    <div className="space-y-4 p-4 pb-24">
+    <div className="customer-page space-y-5">
       <h1 className="text-xl font-semibold text-neutral-950">{t('profile.title')}</h1>
 
       <form onSubmit={handleSubmit} className="space-y-4">

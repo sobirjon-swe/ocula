@@ -7,16 +7,16 @@ related_targets: ["admin/src/features/workspace/Dashboard.tsx","admin/src/featur
 
 # Employee workspace
 
-Mode: Operate. Platform: web. Build path: code-first. User pinned Liquid Glass on 2026-11-02; product truth is PRODUCT.md and PROJECT.md.
+Mode: Operate. Platform: web. Build path: code-first.
 
-THESIS: Make each role's next task findable immediately, with automatic widget placement instead of one undifferentiated panel.
+THESIS: Make the next authorized task immediately findable with automatic responsive widget placement.
 
-OWN-WORLD: Light Liquid Glass. Cool #edf3fa canvas, #172b46 opaque text, #2366db primary actions; translucent floating shell with directional elevation and inset reflection. No blur on operational text. System UI typography and tabular monetary figures.
+OWN-WORLD: Prismatic Liquid Glass, shared with customer and public surfaces. Bright cobalt/cyan ground, navy glass rail, readable white planes and opaque system typography. DESIGN.md records actual material tokens. The old pale rendition is an anti-reference after the user's explicit rejection.
 
-STORY: Directors review real cash/profit/debt and attention items before opening detailed reports. Sellers search/scan on the left and check out on the right. Other roles start at their authorized work surface. No fabricated trends or sales figures.
+STORY: Directors review actual figures and attention items before opening reports. Sellers search or scan products and complete checkout. Other roles begin at their authorized workflow. Preserve permissions, exact money and four locales; never decorate with fabricated trends.
 
-FIRST VIEWPORT: At1440, a250px grouped/searchable rail sits beside compact glass header and12-column content. Four director figures lead, followed by8/4-column attention/obligation widgets. At390, rail becomes keyboard-contained drawer; figures use2columns and other widgets stack. Below340, figures use1column. POS uses a340-400px sticky checkout plane above900 and stacks below900.
+FIRST VIEWPORT: A 248px navy grouped/searchable rail sits beside the glass header and 12-column content with a cobalt overview region. Figures lead into 8/4-column widgets. At 1180px the rail becomes a drawer; at 980px widgets stack. Phone metrics use two columns, reducing to one below 340px. POS retains its separate sticky checkout and stacking rules.
 
-FORM: Familiar web navigation, native inputs/selects, readable tables and exact money. Signature interaction is the active translucent navigation capsule and responsive glass planes; controls do not move under the pointer. Reduced-motion/transparency and forced-color fallbacks remain. seed: none (unavailable; user-pinned direction).
+FORM: Native inputs/selects, readable tables, tabular amounts and stable transactional controls. Active navigation is cobalt. Dark-rail keyboard focus is cyan. Keep reduced-motion/transparency, forced-color and print behavior. Automatic arrangement means responsive layout, not drag-and-drop customization.
 
-FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+Evidence: global styles and family captures in .impeccable/review/family. Final family review disposition: ship, after Manrope loading and the narrow Russian booking layout were corrected. No formal seed or QUALITYBAR artifact was established; do not imply otherwise.

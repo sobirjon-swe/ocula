@@ -21,6 +21,7 @@ import { useTelegramAuth } from './api'
 export function AuthGate({ children }: { children: ReactNode }) {
   const t = useT()
   const token = useSession((state) => state.token)
+  const customer = useSession((state) => state.customer)
   const auth = useTelegramAuth()
   const started = useRef(false)
   const initData = getInitData()
@@ -39,7 +40,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
 
   if (initData === null && token === null) {
     return (
-      <div className="flex min-h-full flex-col items-center justify-center gap-4 px-6 text-center">
+      <div className="customer-auth">
         <p className="text-neutral-600">{t('auth.outsideTelegram')}</p>
       </div>
     )
@@ -48,7 +49,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
   if (token === null || (initData !== null && !auth.isSuccess)) {
     if (auth.isError || (auth.isSuccess && token === null)) {
       return (
-        <div className="flex min-h-full flex-col items-center justify-center gap-4 px-6 text-center">
+        <div className="customer-auth">
           <p className="text-neutral-600">{t('auth.error')}</p>
           <Button
             onClick={() => {
@@ -62,10 +63,10 @@ export function AuthGate({ children }: { children: ReactNode }) {
       )
     }
 
-    return <LoadingBlock label={t('auth.connecting')} />
+    return <div className="customer-auth"><LoadingBlock label={t('auth.connecting')} /></div>
   }
 
-  if (initData === null && profile.isError) return <div className="p-6"><p>{t('auth.error')}</p><Button onClick={()=>profile.refetch()}>{t('auth.retry')}</Button></div>
-  if (initData === null && !profile.isSuccess) return <LoadingBlock label={t('auth.connecting')} />
+  if (initData === null && profile.isError) return <div className="customer-auth"><p>{t('auth.error')}</p><Button onClick={()=>profile.refetch()}>{t('auth.retry')}</Button></div>
+  if (initData === null && (!profile.isSuccess || customer === null)) return <div className="customer-auth"><LoadingBlock label={t('auth.connecting')} /></div>
   return children
 }

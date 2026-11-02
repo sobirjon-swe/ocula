@@ -47,7 +47,7 @@ export function BookingForm({ branches, locale }: { branches: Branch[]; locale:L
 
   if (status.kind === "sent") {
     return (
-      <div role="status" className="rounded-2xl border border-black/10 p-6 text-sm dark:border-white/10">
+      <div role="status" className="booking-success">
         {t.sent}
       </div>
     );
@@ -61,7 +61,7 @@ export function BookingForm({ branches, locale }: { branches: Branch[]; locale:L
           name="branch_id"
           required
           defaultValue=""
-          className="w-full rounded-lg border border-black/10 bg-transparent px-3 py-2 text-base dark:border-white/15"
+          className="w-full rounded-lg border border-black/10 bg-transparent px-3 py-2 text-base"
         >
           <option value="" disabled>
             {t.selectBranch}
@@ -81,7 +81,7 @@ export function BookingForm({ branches, locale }: { branches: Branch[]; locale:L
           type="text"
           required
           maxLength={120}
-          className="w-full rounded-lg border border-black/10 bg-transparent px-3 py-2 text-sm dark:border-white/15"
+          className="w-full rounded-lg border border-black/10 bg-transparent px-3 py-2 text-sm"
         />
       </Field>
 
@@ -94,7 +94,7 @@ export function BookingForm({ branches, locale }: { branches: Branch[]; locale:L
           required
           maxLength={32}
           placeholder="+998 90 123 45 67"
-          className="w-full rounded-lg border border-black/10 bg-transparent px-3 py-2 text-sm dark:border-white/15"
+          className="w-full rounded-lg border border-black/10 bg-transparent px-3 py-2 text-sm"
         />
       </Field>
 
@@ -103,7 +103,7 @@ export function BookingForm({ branches, locale }: { branches: Branch[]; locale:L
           name="preferred_date"
           type="date"
           min={new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Tashkent"}).format(new Date())}
-          className="w-full rounded-lg border border-black/10 bg-transparent px-3 py-2 text-sm dark:border-white/15"
+          className="w-full rounded-lg border border-black/10 bg-transparent px-3 py-2 text-sm"
         />
       </Field>
 
@@ -112,18 +112,18 @@ export function BookingForm({ branches, locale }: { branches: Branch[]; locale:L
           name="note"
           rows={3}
           maxLength={1000}
-          className="w-full rounded-lg border border-black/10 bg-transparent px-3 py-2 text-sm dark:border-white/15"
+          className="w-full rounded-lg border border-black/10 bg-transparent px-3 py-2 text-sm"
         />
       </Field>
 
       {status.kind === "error" ? (
-        <p role="alert" className="text-sm text-red-600 dark:text-red-400">{status.message}</p>
+        <p role="alert" className="text-sm text-red-600">{status.message}</p>
       ) : null}
 
       <button
         type="submit"
         disabled={status.kind === "sending" || branches.length === 0}
-        className="w-full rounded-full bg-zinc-950 px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-zinc-800 disabled:opacity-60 dark:bg-zinc-50 dark:text-zinc-950 dark:hover:bg-zinc-200"
+        className="ui-primary w-full"
       >
         {status.kind === "sending" ? t.sending : t.send}
       </button>
@@ -134,7 +134,7 @@ export function BookingForm({ branches, locale }: { branches: Branch[]; locale:L
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="block">
-      <span className="mb-1.5 block text-sm font-medium text-zinc-700 dark:text-zinc-300">
+      <span className="mb-1.5 block text-sm font-medium text-zinc-700">
         {label}
       </span>
       {children}

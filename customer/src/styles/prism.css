@@ -1,0 +1,68 @@
+/* OPTIKA — shared Prismatic Liquid Glass. Edit this source, then npm run design:sync. */
+@theme {
+  --color-brand-50: #eaf2ff;
+  --color-brand-100: #dce8ff;
+  --color-brand-200: #bcd2ff;
+  --color-brand-500: #3779ff;
+  --color-brand-600: #215ff4;
+  --color-brand-700: #174bc5;
+  --color-brand-900: #152e64;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI Variable', 'Segoe UI', ui-sans-serif, system-ui, sans-serif;
+}
+:root {
+  color-scheme: light;
+  --ui-canvas: #edf2ff;
+  --ui-ink: #122343;
+  --ui-muted: #50647e;
+  --ui-primary: #215ff4;
+  --ui-primary-hover: #174bc5;
+  --ui-cyan: #70e2ed;
+  --ui-peach: #ffcaab;
+  --ui-navy: #142544;
+  --ui-nav-fill: linear-gradient(155deg,rgba(25,50,91,.96),rgba(14,28,55,.94));
+  --ui-nav-shadow: 0 22px 52px -28px rgba(17,38,77,.5),inset 0 1px 0 rgba(255,255,255,.2);
+  --ui-glass: rgba(255,255,255,.76);
+  --ui-glass-strong: rgba(255,255,255,.94);
+  --ui-edge: rgba(255,255,255,.9);
+  --ui-shadow: 0 18px 48px -28px rgba(28,60,122,.38), inset 0 1px 0 rgba(255,255,255,.94);
+  --ui-radius: 24px;
+  --ui-control-radius: 14px;
+  --ui-font: -apple-system, BlinkMacSystemFont, 'Segoe UI Variable', 'Segoe UI', ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--ui-font);
+}
+.ui-glass {
+  min-width: 0;
+  background: var(--ui-glass);
+  box-shadow: var(--ui-shadow);
+  border-radius: var(--ui-radius);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  backdrop-filter: blur(24px) saturate(150%);
+}
+.ui-glass-dark {
+  color: #fff;
+  background: var(--ui-nav-fill);
+  box-shadow: var(--ui-nav-shadow);
+  border-radius: var(--ui-radius);
+  -webkit-backdrop-filter: blur(24px) saturate(145%);
+  backdrop-filter: blur(24px) saturate(145%);
+}
+.ui-primary,.ui-secondary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 46px; padding: 12px 20px; border: 0; border-radius: var(--ui-control-radius);
+  font: inherit; font-size: 14px; line-height: 1.35; font-weight: 650;
+  transition: background-color .18s,box-shadow .18s;
+}
+.ui-primary { color: #fff; background: linear-gradient(145deg,#347cff,#1851e5); box-shadow: 0 8px 18px -10px #235cdb,inset 0 1px 0 rgba(255,255,255,.3); }
+.ui-primary:hover { background: var(--ui-primary-hover); }
+.ui-secondary { color: var(--ui-ink); background: rgba(255,255,255,.86); box-shadow: inset 0 0 0 1px rgba(107,139,185,.22),0 6px 15px -12px #375b94; }
+.ui-secondary:hover { background: #f1f6ff; }
+.ui-primary:disabled,.ui-secondary:disabled { opacity: .5; cursor: not-allowed; box-shadow: none; }
+:focus-visible { outline: 3px solid var(--ui-primary); outline-offset: 4px; }
+::selection { color: #102b60; background: #b8d6ff; }
+input,textarea { caret-color: var(--ui-primary); }
+input::placeholder,textarea::placeholder { color: var(--ui-muted); opacity: 1; }
+* { scrollbar-width: thin; scrollbar-color: #8da9d2 transparent; }
+@supports not (backdrop-filter: blur(1px)) { .ui-glass { background: #f8fbff; } .ui-glass-dark { background: #142544; } }
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more) { .ui-glass { background: #f8fbff; } .ui-glass-dark { background: #142544; } .ui-glass,.ui-glass-dark { -webkit-backdrop-filter:none; backdrop-filter:none; } }
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }
+@media(forced-colors:active) { .ui-glass,.ui-glass-dark,.ui-primary,.ui-secondary { color:CanvasText; background:Canvas; border:1px solid CanvasText; box-shadow:none; } }

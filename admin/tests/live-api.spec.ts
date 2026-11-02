@@ -210,15 +210,11 @@ test.describe('live API', () => {
                     !r.url().includes('/exports/') &&
                     r.request().method() === 'GET',
             )
-            await page
-                .getByRole('button', { name: report, exact: true })
-                .click()
+            await page.getByLabel('Report', { exact: true }).selectOption({ label: report })
             const response = await result
             expect(response.status(), await response.text()).toBe(200)
         }
-        await page
-            .getByRole('button', { name: 'Debt aging', exact: true })
-            .click()
+        await page.getByLabel('Report', { exact: true }).selectOption({ label: 'Debt aging' })
         await page.waitForLoadState('networkidle')
         const downloaded = page.waitForEvent('download')
         await page.getByRole('button', { name: 'XLSX', exact: true }).click()

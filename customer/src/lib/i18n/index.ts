@@ -20,6 +20,7 @@ void i18next.use(initReactI18next).init({
   },
   lng: useSession.getState().locale,
   fallbackLng: 'uz-latn',
+  lowerCaseLng: true,
   keySeparator: false,
   interpolation: { escapeValue: false },
   initAsync: false,

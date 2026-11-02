@@ -1,138 +1,149 @@
 ---
-name: OPTIKA employee interface
-description: Liquid Glass for daily optical retail operations
+name: OPTIKA Prismatic Liquid Glass
+description: One bright optical family for employee work, customer care and public discovery.
 colors:
-  primary: "#2366db"
-  primary-hover: "#1c50b2"
-  canvas: "#edf3fa"
-  ink: "#172b46"
-  secondary-ink: "#52647b"
-  glass: "rgba(255,255,255,.78)"
-  elevated: "rgba(255,255,255,.9)"
-  active-navigation: "rgba(214,231,255,.86)"
+  primary: "#215ff4"
+  primary-hover: "#174bc5"
+  cyan: "#70e2ed"
+  peach: "#ffcaab"
+  canvas: "#edf2ff"
+  ink: "#122343"
+  muted: "#50647e"
+  navy: "#142544"
+  glass: "rgba(255,255,255,.76)"
+  glass-strong: "rgba(255,255,255,.94)"
+  edge: "rgba(255,255,255,.9)"
   solid-fallback: "#f8fbff"
 typography:
-  headline:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(1.5rem,2.2vw,2rem)"
+  display:
+    fontFamily: "Manrope, var(--ui-font)"
+    fontSize: "clamp(44px,4.8vw,70px)"
     fontWeight: 650
-    lineHeight: 1.2
-    letterSpacing: "-.035em"
+    lineHeight: 1.04
+    letterSpacing: "-.04em"
+  headline:
+    fontFamily: "var(--ui-font)"
+    fontSize: "clamp(1.65rem,2.6vw,2.25rem)"
+    fontWeight: 650
+    letterSpacing: "-.04em"
   body:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI Variable', 'Segoe UI', ui-sans-serif, system-ui, sans-serif"
     fontSize: "14px"
     lineHeight: 1.6
   control:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', ui-sans-serif, system-ui, sans-serif"
-    fontSize: "13px"
-    fontWeight: 600
+    fontFamily: "var(--ui-font)"
+    fontSize: "14px"
+    fontWeight: 650
     lineHeight: 1.35
 rounded:
-  content: "16px"
-  rail: "24px"
-  header: "18px"
-  control: "11px"
-  field: "10px"
+  plane: "24px"
+  control: "14px"
+  public-hero: "32px"
+  customer-hero: "28px"
 spacing:
-  compact: "8px"
-  shell: "16px"
-  widget-gap: "20px"
-  workarea: "24px"
+  control-gap: "8px"
+  control-block: "12px"
+  control-inline: "20px"
+  plane-gap: "24px"
 components:
   button-primary:
-    backgroundColor: "{colors.primary}"
     textColor: "#fff"
     rounded: "{rounded.control}"
-    padding: "10px 16px"
-    typography: "{typography.control}"
+    padding: "12px 20px"
+  button-primary-hover:
+    backgroundColor: "{colors.primary-hover}"
+    textColor: "#fff"
   button-secondary:
     backgroundColor: "rgba(255,255,255,.86)"
-    textColor: "#344f70"
+    textColor: "{colors.ink}"
     rounded: "{rounded.control}"
-    padding: "10px 16px"
+    padding: "12px 20px"
   glass-card:
     backgroundColor: "{colors.glass}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.content}"
-    padding: "20px"
+    rounded: "{rounded.plane}"
 ---
 
-# Design System: OPTIKA employee interface
+# Design System: OPTIKA Prismatic Liquid Glass
 
 ## Overview
 
-**Creative North Star: "Liquid Glass"**
+**Creative North Star: "Prismatic Liquid Glass"**
 
-Liquid Glass supports bright retail work through a cool canvas, translucent navigation planes and stable, opaque text. Depth belongs to the shell and operational containers; amounts, forms and tables remain readable and predictable.
-
-The user pinned this employee-app world on 2026-11-02. Its primary surface is operational and code-first; imagery is not required to communicate the material.
+OPTIKA uses luminous cobalt and cyan regions, deep navy navigation and readable white glass planes. Reflected edges and optical lens forms give the family its contemporary character; warm peach is a small counterpoint. This replaces the first rendition rejected by the user as simple and dated. Employee work, customer care and public discovery share one material vocabulary, with expression scaled to the task.
 
 **Key Characteristics:**
-- Cool light canvas with blue actions
-- Soft reflections and directional shadows
-- Compact multilingual text with tabular amounts
-- Automatic responsive placement
+- Bright cobalt/cyan atmosphere against deep navy navigation
+- White glass planes with inset reflections and directional shadows
+- Stable opaque text, tabular figures and familiar controls
+- Responsive composition across employee, customer and public surfaces
+
+Source authority: design/prism.css, the three application global stylesheets and their components. Run npm run design:sync after changing the canonical source. scripts/sync-design.mjs --check verifies the generated copies in admin, customer and landing; CI runs this drift check. Surface strategy belongs in .impeccable/surfaces, and product truth in PRODUCT.md.
 
 ## Colors
 
 ### Primary
-Action Blue marks primary actions, progress and carets. Its deeper hover sibling signals interaction without moving controls.
+Cobalt drives commit actions, current navigation and major introductory regions. Primary buttons use a directional blue gradient and darken on hover.
+
+### Secondary
+Cyan creates optical light and selected-locale contrast. Peach appears sparingly in optical artwork and supporting service symbols. Preserve separate semantic error and success feedback.
 
 ### Neutral
-Cool Canvas is illuminated with pale blue and green radial washes. Operational Ink and Secondary Ink stay opaque. Reflected Glass, Elevated Glass and Active Navigation distinguish planes and states. Solid Fallback replaces transparency when needed. Frontmatter owns their exact values.
+The cool canvas receives pale blue/cyan radial illumination. Ink and muted text stay opaque. Navy anchors the employee rail, customer bottom navigation and public header with a directional translucent gradient. White glass keeps information readable.
+
+**The Shared Ground Rule.** Keep cobalt, cyan, navy and white glass recognizable across all three applications; vary composition for each task rather than creating another palette.
 
 ## Typography
 
-The incumbent system sans-serif stack supports compact multilingual operational text. It is not a distinctive display identity to extend to marketing surfaces. Headline tokens govern page titles; supporting copy is commonly 14px, controls 13px, section titles 18–20px and prominent figures 24px. Login brand text is 36px, reducing to 28px on phones. Amounts and counts use tabular numerals. Long Russian and Cyrillic labels wrap rather than shrinking.
+Operational interfaces and body copy use the shared system stack. Public headings and brand use Manrope, loaded through Next's font loader with Latin and Cyrillic subsets and --font-display. Public body copy retains the shared system stack. Geist Mono is loaded by the public layout but is not the body or display face.
+
+Public hero type uses the display token. Public inner headings use clamp(36px,4vw,54px), reducing to 38px on narrow screens. Employee headings use the headline token; customer hero headings use clamp(28px,5vw,38px). Body and supporting text range from 13px to 17px according to density. Money and customer definition-list amounts use tabular numerals. Long translated labels wrap.
 
 ## Layout
 
-Desktop uses a sticky 250px rail, 16px outer padding and 20px gap; main content is bounded at 1640px. Widgets use intrinsic height and twelve tracks, with wide panels spanning eight and side panels four. At 980px and below both span twelve. Metrics have two columns, four at Tailwind xl, and one below 340px.
+Use intrinsic-height planes, intentional colored regions and automatic responsive placement. Shared control spacing is recorded above; local dense layouts retain their own spacing.
 
-At 1180px and below the rail becomes a 290px modal drawer with focus containment, Escape dismissal and restored focus. At 640px the header simplifies and filters reflow. At 1700px shell spacing expands. POS uses a flexible work area and sticky 340–400px checkout, narrows at 1150px, stacks below 900px and wraps search/product controls below 480px. Login stacks below 640px.
+Employee shell: 248px sticky rail, 24px gap and 18px outer padding; content capped at 1640px. The 12-column widget grid uses an 8/4 split with a 20px gap. At 1180px the rail becomes a drawer, at 980px widgets stack, and at 640px outer padding becomes 10px. POS retains its dedicated checkout layout.
 
-Automatic placement follows permissions, content and viewport. Role homes require the corresponding permission: director, branch manager and accountant open reports; seller opens POS; doctor opens visits; master opens workshop orders; warehouse opens stock; driver opens delivery. When no role-and-permission pair matches, the permission fallback tries reports, POS, visits, workshop orders and delivery. Navigation hides unavailable items and groups the remainder; layout never grants access. No drag-and-drop preferences are implied.
-
-Review sizes are 1440px desktop, 1024px tablet and 390px phone; these are evidence sizes rather than extra CSS breakpoints.
+Customer shell: 760px maximum width, 24px page gutters, safe-area-aware bottom space and floating navigation capped at 620px. Below 380px page gutters become 16px. Public shell: maximum 1240px with 64px total outer allowance; at 700px it uses 28px total allowance, wrapped navigation, stacked branches and a one-column booking form. Public services stack at 1000px.
 
 ## Elevation & Depth
 
-Shared planes use the glass-plane shadow recorded in the sidecar, a directional soft shadow plus inset highlight, with 20px backdrop blur and 125% saturation. The rail uses 24px blur and a longer diffuse shadow. Blur filters the backdrop, never text.
+Glass combines translucent fill, blur, saturation, a bright inset highlight and directional shadow. Shared light planes use blur(24px) saturate(150%); dark planes use 145% saturation. The light shadow is 0 18px 48px -28px rgba(28,60,122,.38), inset 0 1px 0 rgba(255,255,255,.94). Navy uses linear-gradient(155deg,rgba(25,50,91,.96),rgba(14,28,55,.94)) and shadow 0 22px 52px -28px rgba(17,38,77,.5),inset 0 1px 0 rgba(255,255,255,.2). Employee panel selectors retain 20px blur/125% saturation while consuming the new shared fill and shadow.
 
-Content arrival changes opacity only over 280ms; hover changes colors and highlights without translating working controls. Reduced motion removes animation and transitions. Unsupported backdrop filtering, reduced transparency and higher contrast use solid panels; forced colors adds system-color borders. Print rules isolate the designated print target and remove shell chrome.
+Use material behind content, never blur text. Unsupported backdrop filtering and reduced transparency/greater contrast use solid material fallbacks; application-specific rules refine these. Forced-colors uses system colors, visible borders and no shadows. Reduced motion removes animation, transitions and smooth scrolling. State changes generally take .18s; employee content arrival is an opacity-only .28s transition.
 
 ## Shapes
 
-Content, rail, header, controls and fields use distinct radius tokens instead of one universal pill. Tables have 12px corners and POS stock chips 6px corners. Small counts/status capsules may be more rounded. Data row dividers and field borders remain visible; reflected highlights define larger glass planes.
+Broad softly curved planes define the family. Shared planes and controls use separate radius roles; public/customer heroes use their dedicated larger radii. Optical artwork uses overlapping elliptical lens forms with reflected rims. This is CSS geometry, not a product photograph or evidence of a service. Dense tables and stock chips retain smaller corners.
 
 ## Components
 
 ### Buttons
-Primary/secondary actions use compact labels, control radius and 42px minimum height. POS cart controls use at least 44px. Primary actions darken on hover; secondary actions gain pale blue fill. Disabled actions reduce opacity and lose shadow. Keyboard focus uses a 3px blue outline and 3px offset.
+Shared actions have a 46px minimum height. Primary is white text on a blue gradient with an inset reflection; secondary is ink on white glass with an inset boundary. Hover changes color. Disabled controls use half opacity, disabled cursor and no shadow. Employee action variants retain 44px minimum height; public hero actions are 54px and booking actions 52px. Transactional controls remain stationary.
 
 ### Inputs / Fields
-Operational fields have a nearly opaque white fill, field radius, cool border and 42px minimum height. Disabled fields use muted solid fill. Password/PIN login modes retain device pairing disclosure.
+Inputs remain nearly opaque with cool visible borders. Employee fields retain 42px minimum height and 10px corners; customer and public booking fields use 48px minimum height and 14px corners. Public booking input text is 16px. Preserve native selects, labels, errors and disabled states.
 
 ### Cards / Containers
-Cards use the content radius and shared plane material. Dashboard padding is commonly 20px; POS begins at 24px and reduces at smaller breakpoints. Keep intrinsic heights and explicit empty states rather than fabricated charts.
+Shared cards use the light plane material. Customer cards add a white edge, public service cards use generous internal space, and employee metric planes use compact tabular figures. Empty states contain honest text instead of invented charts, history or performance.
 
 ### Navigation
-Grouped disclosure navigation opens the current group; search opens matching groups. Active rows use reflected blue capsules. Small screens use a modal drawer. Language choices retain Uzbek Latin, Uzbek Cyrillic, Russian and English. Header date formatting maps internal locale identifiers to supported Intl locale tags before formatting.
+Employee grouped/searchable navigation uses a navy rail and cobalt current destination. Customer navigation is a fixed safe-area-aware navy plane with icon-and-label tabs and a cobalt current tab. Public navigation uses a navy header and cyan selected locale. Keep current-page semantics and keyboard operation.
 
-### Tables and figures
-Tables scroll within their own rounded container, with pale headers and restrained hover. Figures wrap rather than expanding the page. Progress bars appear only for finite API values; visual clamping does not change displayed source values.
-
-### POS stock chips
-Small bordered stock labels wrap with tabular quantities. Product, cart and payment controls remain operational; exact money behavior is preserved by the existing calculation layer.
+### Focus and feedback
+Shared focus uses a 3px cobalt outline with 4px offset. Employee global focus retains its local blue outline and 3px offset; its dark rail uses cyan focus. Keep loading, success, error and empty states tied to actual behavior.
 
 ## Do's and Don'ts
 
 ### Do:
-- Do keep amounts tabular and wrap long translated labels.
-- Do use actual API data and explicit empty states.
-- Do preserve keyboard focus and solid material fallbacks.
+- Do keep the shared cobalt/cyan/navy material recognizable across all three applications.
+- Do keep operational text opaque, amounts tabular and translated labels able to wrap.
+- Do preserve keyboard focus, safe areas and reduced-motion/transparency fallbacks.
+- Do show actual API data and honest empty states.
 
 ### Don't:
-- Don't animate the position of working controls.
-- Don't blur foreground text or use translucent text.
-- Don't imply drag-and-drop customization or grant permissions through layout.
+- Don't restore the rejected pale visual world.
+- Don't blur foreground text or animate the position of working controls.
+- Don't invent business claims, sales history or drag-and-drop customization.
+- Don't hand-edit generated theme copies.

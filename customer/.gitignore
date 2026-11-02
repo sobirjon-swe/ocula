@@ -8,3 +8,6 @@ dist-ssr
 .vite
 .eslintcache
 *.tsbuildinfo
+
+test-results
+playwright-report

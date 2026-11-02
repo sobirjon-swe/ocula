@@ -10,30 +10,30 @@ export default async function BranchesPage(props:LocaleProps) {
   const branches = await getBranches();
 
   return (
-    <div className="mx-auto max-w-5xl px-6 py-16">
-      <h1 className="text-3xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
+    <div className="public-shell inner-page">
+      <div className="page-intro"><h1>
         {t.branches}
-      </h1>
+      </h1><p>{t.branchDescription}</p></div>
 
       {branches.length === 0 ? (
-        <p className="mt-6 text-zinc-600 dark:text-zinc-400">
+        <p className="empty-panel ui-glass">
           {t.emptyBranches}
         </p>
       ) : (
-        <ul className="mt-10 grid gap-6 sm:grid-cols-2">
+        <ul className="branch-grid">
           {branches.map((branch) => (
             <li
               key={branch.id}
-              className="rounded-2xl border border-black/10 p-6 dark:border-white/10"
+              className="branch-card ui-glass"
             >
-              <h2 className="font-medium text-zinc-950 dark:text-zinc-50">{branch.name}</h2>
+              <h2 className="font-medium text-zinc-950">{branch.name}</h2>
 
               {branch.address ? (
-                <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">{branch.address}</p>
+                <p className="mt-2 text-sm text-zinc-600">{branch.address}</p>
               ) : null}
 
               {branch.phone ? (
-                <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+                <p className="mt-1 text-sm text-zinc-600">
                   <a href={`tel:${branch.phone}`} className="hover:underline">
                     {branch.phone}
                   </a>
@@ -42,7 +42,7 @@ export default async function BranchesPage(props:LocaleProps) {
 
               {(branch.lat !== null && branch.lng !== null || branch.address) && <p className="mt-3 text-sm"><a className="underline underline-offset-4" target="_blank" rel="noopener noreferrer" href={branch.lat !== null && branch.lng !== null ? 'https://yandex.uz/maps/?pt='+encodeURIComponent(branch.lng+','+branch.lat)+'&z=16&l=map' : 'https://yandex.uz/maps/?text='+encodeURIComponent(branch.address!)}>{t.map}</a></p>}
               {branch.open_time && branch.close_time ? (
-                <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+                <p className="mt-1 text-sm text-zinc-600">
                   {branch.open_time.slice(0, 5)}–{branch.close_time.slice(0, 5)}
                 </p>
               ) : null}

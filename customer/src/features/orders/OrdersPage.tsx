@@ -15,13 +15,13 @@ export function OrdersPage() {
   const orders = useOrders(page)
 
   return (
-    <div className="space-y-4 p-4 pb-24">
+    <div className="customer-page space-y-5">
       <h1 className="text-xl font-semibold text-neutral-950">{t('orders.title')}</h1>
 
       {orders.isPending && <LoadingBlock label={t('app.loading')} />}
       {orders.isError && <ErrorBlock error={orders.error} onRetry={() => orders.refetch()} />}
       {orders.data !== undefined && orders.data.data.length === 0 && (
-        <p className="text-sm text-neutral-500">{t('orders.empty')}</p>
+        <p className="customer-empty">{t('orders.empty')}</p>
       )}
 
       <div className="space-y-3">

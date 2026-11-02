@@ -25,11 +25,11 @@ export function HomePage() {
   const debt = useDebt()
 
   return (
-    <div className="space-y-6 p-4 pb-24">
-      <h1 className="text-xl font-semibold text-neutral-950">
+    <div className="customer-page space-y-6">
+      <header className="customer-hero"><h1>
         {t('home.title')}
         {customer !== null && customer.name !== '' ? `, ${customer.name}` : ''}
-      </h1>
+      </h1></header>
 
       <Section title={t('home.activeOrder')}>
         {orders.isPending && <LoadingBlock label={t('app.loading')} />}
@@ -90,10 +90,10 @@ export function HomePage() {
         )}
       </Section>
 
-      <Link to="/check-in" className="block py-3 font-medium text-brand-700 underline underline-offset-4">{t('checkin.title')}</Link>
+      <Link to="/check-in" className="customer-action">{t('checkin.title')}</Link>
       <Link
         to="/orders"
-        className="flex items-center justify-between rounded-2xl bg-white p-4 text-sm font-medium text-neutral-700 ring-1 ring-neutral-200"
+        className="ui-glass customer-card flex items-center justify-between text-sm font-semibold"
       >
         {t('home.history')}
         <ChevronRight className="h-4 w-4 text-neutral-400" aria-hidden />

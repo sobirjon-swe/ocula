@@ -9,18 +9,5 @@ export default async function BookingPage(props:LocaleProps) {
   const {locale,t}=await pageLocale(props);
   const branches = await getBranches();
 
-  return (
-    <div className="mx-auto max-w-xl px-6 py-16">
-      <h1 className="text-3xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
-        {t.booking}
-      </h1>
-      <p className="mt-3 text-sm text-zinc-600 dark:text-zinc-400">
-        {t.bookingIntro}
-      </p>
-
-      <div className="mt-10">
-        <BookingForm branches={branches} locale={locale} />
-      </div>
-    </div>
-  );
+  return <div className="public-shell inner-page booking-layout"><div className="booking-context"><div className="page-intro"><h1>{t.booking}</h1><p>{t.bookingIntro}</p></div><div className="booking-context-art" aria-hidden="true"/></div><div className="booking-panel ui-glass"><BookingForm branches={branches} locale={locale}/></div></div>;
 }

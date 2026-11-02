@@ -15,11 +15,11 @@ export function OrderDetailPage() {
   const { id } = useParams<{ id: string }>()
   const order = useOrder(Number(id))
 
-  if (!Number.isSafeInteger(Number(id)) || Number(id) < 1) return <div className="p-4"><ErrorBlock error={new Error(t('orders.notFound'))} /></div>
+  if (!Number.isSafeInteger(Number(id)) || Number(id) < 1) return <div className="customer-page"><ErrorBlock error={new Error(t('orders.notFound'))} /></div>
 
   return (
-    <div className="space-y-4 p-4 pb-24">
-      <Link to="/orders" className="inline-flex items-center gap-1.5 text-sm text-neutral-500">
+    <div className="customer-page space-y-5">
+      <Link to="/orders" className="ui-secondary inline-flex items-center gap-1.5 text-sm">
         <ArrowLeft className="h-4 w-4" aria-hidden />
         {t('orders.title')}
       </Link>

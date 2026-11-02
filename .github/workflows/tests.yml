@@ -34,6 +34,8 @@ jobs:
           cache-dependency-path: ${{ matrix.app }}/package-lock.json
       - name: Install locked dependencies
         run: npm ci
+      - name: Verify shared design consistency
+        run: node ../scripts/sync-design.mjs --check
       - name: Lint
         run: npm run lint
       - name: Production build
@@ -41,11 +43,14 @@ jobs:
       - name: Behavior tests
         run: node --test tests/*.test.mjs
       - name: Install browser for employee workflows
-        if: matrix.app == 'admin'
+        if: matrix.app == 'admin' || matrix.app == 'customer'
         run: npx playwright install --with-deps chrome
       - name: Employee browser and production offline workflows
         if: matrix.app == 'admin'
         run: npm run test:e2e && npm run test:pwa
+      - name: Customer routes, locales and authentication states
+        if: matrix.app == 'customer'
+        run: npm run test:e2e
 
   ci:
     runs-on: ubuntu-latest
