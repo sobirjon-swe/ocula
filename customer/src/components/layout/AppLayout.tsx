@@ -1,6 +1,8 @@
 import { Glasses, Home, Package, User } from 'lucide-react'
 import { NavLink, Outlet } from 'react-router-dom'
 
+import { Brand } from './Brand'
+
 import { useT } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
 
@@ -21,7 +23,7 @@ export function AppLayout() {
 
   return (
     <div className="customer-shell flex flex-col">
-      <div className="customer-brand"><Glasses aria-hidden /><strong>OPTIKA<span>.</span></strong></div><main className="flex-1">
+      <Brand /><main className="flex-1">
         <Outlet />
       </main>
 

@@ -64,7 +64,7 @@ export function AppLayout() {
         <a className="skip-link" href="#workspace">{w('Asosiy qismga o‘tish', 'Перейти к содержанию', 'Skip to content')}</a>
         {menu && <button className="nav-backdrop" tabIndex={-1} onClick={() => setMenu(false)} aria-label={w('Menyudan tashqarini yopish', 'Скрыть фон меню', 'Dismiss navigation overlay')} />}
         <aside ref={rail} role={menu ? 'dialog' : undefined} aria-modal={menu || undefined} className={'app-rail' + (menu ? ' is-open' : '')} aria-label={w('Ish maydoni menyusi', 'Меню рабочего пространства', 'Workspace menu')}>
-            <div className="rail-brand"><span className="brand-lens"><Glasses size={25} strokeWidth={1.7}/></span><strong>OPTIKA</strong><button className="icon-button rail-close" onClick={() => setMenu(false)} aria-label={w('Menyuni yopish', 'Закрыть меню', 'Close menu')}><X size={19}/></button></div>
+            <div className="rail-brand"><span className="brand-lens"><Glasses size={25} strokeWidth={1.7}/></span><strong>OPTIKA<span className="brand-period">.</span></strong><button className="icon-button rail-close" onClick={() => setMenu(false)} aria-label={w('Menyuni yopish', 'Закрыть меню', 'Close menu')}><X size={19}/></button></div>
             <label className="rail-search"><Search size={16}/><input value={search} onChange={e => setSearch(e.target.value)} placeholder={w('Bo‘limni topish…', 'Найти раздел…', 'Find a section…')} aria-label={w('Bo‘limni topish', 'Найти раздел', 'Find a section')}/></label>
             <nav className="rail-navigation" aria-label={w('Asosiy menyu', 'Основная навигация', 'Main navigation')}>
                 {groups.map(group => {

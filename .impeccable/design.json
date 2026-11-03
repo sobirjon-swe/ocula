@@ -1,176 +1,56 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-03T05:19:23.645Z",
+  "generatedAt": "2026-11-03T05:39:40.238Z",
   "title": "Design System: OPTIKA Prismatic Liquid Glass",
   "extensions": {
     "colorMeta": {
       "primary": {
         "role": "primary",
-        "displayName": "primary",
-        "tonalRamp": [
-          "oklch(15% 0.025 260)",
-          "oklch(26% 0.055 260)",
-          "oklch(37% 0.08 260)",
-          "oklch(49% 0.1 260)",
-          "oklch(61% 0.1 260)",
-          "oklch(73% 0.08 260)",
-          "oklch(85% 0.05 260)",
-          "oklch(95% 0.02 260)"
-        ]
+        "displayName": "primary"
       },
       "primary-hover": {
         "role": "primary",
-        "displayName": "primary hover",
-        "tonalRamp": [
-          "oklch(15% 0.025 260)",
-          "oklch(26% 0.055 260)",
-          "oklch(37% 0.08 260)",
-          "oklch(49% 0.1 260)",
-          "oklch(61% 0.1 260)",
-          "oklch(73% 0.08 260)",
-          "oklch(85% 0.05 260)",
-          "oklch(95% 0.02 260)"
-        ]
+        "displayName": "primary hover"
       },
       "cyan": {
         "role": "secondary",
-        "displayName": "cyan",
-        "tonalRamp": [
-          "oklch(15% 0.025 195)",
-          "oklch(26% 0.055 195)",
-          "oklch(37% 0.08 195)",
-          "oklch(49% 0.1 195)",
-          "oklch(61% 0.1 195)",
-          "oklch(73% 0.08 195)",
-          "oklch(85% 0.05 195)",
-          "oklch(95% 0.02 195)"
-        ]
+        "displayName": "cyan"
       },
       "peach": {
         "role": "secondary",
-        "displayName": "peach",
-        "tonalRamp": [
-          "oklch(15% 0.025 55)",
-          "oklch(26% 0.055 55)",
-          "oklch(37% 0.08 55)",
-          "oklch(49% 0.1 55)",
-          "oklch(61% 0.1 55)",
-          "oklch(73% 0.08 55)",
-          "oklch(85% 0.05 55)",
-          "oklch(95% 0.02 55)"
-        ]
+        "displayName": "peach"
       },
       "canvas": {
         "role": "neutral",
-        "displayName": "canvas",
-        "tonalRamp": [
-          "oklch(15% 0.025 260)",
-          "oklch(26% 0.055 260)",
-          "oklch(37% 0.08 260)",
-          "oklch(49% 0.1 260)",
-          "oklch(61% 0.1 260)",
-          "oklch(73% 0.08 260)",
-          "oklch(85% 0.05 260)",
-          "oklch(95% 0.02 260)"
-        ]
+        "displayName": "Cool-white canvas"
       },
       "ink": {
         "role": "neutral",
-        "displayName": "ink",
-        "tonalRamp": [
-          "oklch(15% 0.025 260)",
-          "oklch(26% 0.055 260)",
-          "oklch(37% 0.08 260)",
-          "oklch(49% 0.1 260)",
-          "oklch(61% 0.1 260)",
-          "oklch(73% 0.08 260)",
-          "oklch(85% 0.05 260)",
-          "oklch(95% 0.02 260)"
-        ]
+        "displayName": "ink"
       },
       "muted": {
         "role": "neutral",
-        "displayName": "muted",
-        "tonalRamp": [
-          "oklch(15% 0.025 260)",
-          "oklch(26% 0.055 260)",
-          "oklch(37% 0.08 260)",
-          "oklch(49% 0.1 260)",
-          "oklch(61% 0.1 260)",
-          "oklch(73% 0.08 260)",
-          "oklch(85% 0.05 260)",
-          "oklch(95% 0.02 260)"
-        ]
+        "displayName": "muted"
       },
       "navy": {
         "role": "neutral",
-        "displayName": "navy",
-        "tonalRamp": [
-          "oklch(15% 0.025 260)",
-          "oklch(26% 0.055 260)",
-          "oklch(37% 0.08 260)",
-          "oklch(49% 0.1 260)",
-          "oklch(61% 0.1 260)",
-          "oklch(73% 0.08 260)",
-          "oklch(85% 0.05 260)",
-          "oklch(95% 0.02 260)"
-        ]
+        "displayName": "navy"
       },
       "glass": {
         "role": "neutral",
-        "displayName": "glass",
-        "tonalRamp": [
-          "oklch(15% 0.025 260)",
-          "oklch(26% 0.055 260)",
-          "oklch(37% 0.08 260)",
-          "oklch(49% 0.1 260)",
-          "oklch(61% 0.1 260)",
-          "oklch(73% 0.08 260)",
-          "oklch(85% 0.05 260)",
-          "oklch(95% 0.02 260)"
-        ]
+        "displayName": "glass"
       },
       "glass-strong": {
         "role": "neutral",
-        "displayName": "glass strong",
-        "tonalRamp": [
-          "oklch(15% 0.025 260)",
-          "oklch(26% 0.055 260)",
-          "oklch(37% 0.08 260)",
-          "oklch(49% 0.1 260)",
-          "oklch(61% 0.1 260)",
-          "oklch(73% 0.08 260)",
-          "oklch(85% 0.05 260)",
-          "oklch(95% 0.02 260)"
-        ]
+        "displayName": "glass strong"
       },
       "edge": {
         "role": "neutral",
-        "displayName": "edge",
-        "tonalRamp": [
-          "oklch(15% 0.025 260)",
-          "oklch(26% 0.055 260)",
-          "oklch(37% 0.08 260)",
-          "oklch(49% 0.1 260)",
-          "oklch(61% 0.1 260)",
-          "oklch(73% 0.08 260)",
-          "oklch(85% 0.05 260)",
-          "oklch(95% 0.02 260)"
-        ]
+        "displayName": "edge"
       },
       "solid-fallback": {
         "role": "neutral",
-        "displayName": "solid fallback",
-        "tonalRamp": [
-          "oklch(15% 0.025 260)",
-          "oklch(26% 0.055 260)",
-          "oklch(37% 0.08 260)",
-          "oklch(49% 0.1 260)",
-          "oklch(61% 0.1 260)",
-          "oklch(73% 0.08 260)",
-          "oklch(85% 0.05 260)",
-          "oklch(95% 0.02 260)"
-        ]
+        "displayName": "solid fallback"
       }
     },
     "typographyMeta": {
@@ -180,7 +60,7 @@
       },
       "headline": {
         "displayName": "Operational headline",
-        "purpose": "Employee page headings."
+        "purpose": "Manrope staff and customer editorial headings; OptikaManrope is the intentional local alias, with four Latin/Cyrillic subsets."
       },
       "body": {
         "displayName": "Body",
@@ -282,14 +162,14 @@
       "refersTo": "glass-card",
       "description": "Readable family content plane.",
       "html": "<section class=\"ds-card\"><h2>Details</h2><p>Your information appears here.</p></section>",
-      "css": ".ds-card{font-family:var(--ui-font,-apple-system, BlinkMacSystemFont, 'Segoe UI Variable', 'Segoe UI', ui-sans-serif, system-ui, sans-serif);font-size:14px;padding:24px;color:var(--ui-ink,#122343);background:var(--ui-glass,rgba(255,255,255,.76));border-radius:var(--ui-radius,24px);box-shadow:var(--ui-shadow,0 18px 48px -28px rgba(28,60,122,.38),inset 0 1px 0 rgba(255,255,255,.94));backdrop-filter:blur(24px) saturate(150%)}.ds-card h2{font-size:18px}.ds-card p{color:var(--ui-muted,#50647e);line-height:1.6}@media(prefers-reduced-transparency:reduce){.ds-card{background:#f8fbff;backdrop-filter:none}}"
+      "css": ".ds-card{font-family:var(--ui-font,-apple-system, BlinkMacSystemFont, 'Segoe UI Variable', 'Segoe UI', ui-sans-serif, system-ui, sans-serif);font-size:14px;padding:24px;color:var(--ui-ink,#122343);background:var(--ui-glass,rgba(255,255,255,.76));border-radius:var(--ui-radius,16px);box-shadow:var(--ui-shadow,0 18px 48px -28px rgba(28,60,122,.38),inset 0 1px 0 rgba(255,255,255,.94));backdrop-filter:blur(24px) saturate(150%)}.ds-card h2{font-size:18px}.ds-card p{color:var(--ui-muted,#50647e);line-height:1.6}@media(prefers-reduced-transparency:reduce){.ds-card{background:#f8fbff;backdrop-filter:none}}"
     },
     {
       "name": "Active employee navigation",
       "kind": "nav",
-      "description": "Cobalt current destination on navy navigation.",
+      "description": "Cobalt current destination on white glass staff navigation; navy is reserved for the account footer.",
       "html": "<nav class=\"ds-nav\"><a class=\"ds-control ds-current\" href=\"#\" aria-current=\"page\">Workspace</a></nav>",
-      "css": ".ds-nav{font-family:var(--ui-font,-apple-system, BlinkMacSystemFont, 'Segoe UI Variable', 'Segoe UI', ui-sans-serif, system-ui, sans-serif);font-size:14px;padding:12px;background:var(--ui-nav-fill,linear-gradient(155deg,rgba(25,50,91,.96),rgba(14,28,55,.94)));border-radius:24px}.ds-current{display:flex;min-height:40px;padding:9px 12px;border-radius:11px;color:white;background:linear-gradient(110deg,#2e70fa,#1d58dc);text-decoration:none;font-weight:650;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 20px -12px #020d2f}.ds-current:hover{filter:brightness(1.08)}.ds-control:focus-visible{outline:3px solid var(--ui-primary,#215ff4);outline-offset:4px}.ds-nav .ds-control:focus-visible{outline-color:var(--ui-cyan,#70e2ed)}"
+      "css": ".ds-nav{font-family:var(--ui-font,-apple-system, BlinkMacSystemFont, 'Segoe UI Variable', 'Segoe UI', ui-sans-serif, system-ui, sans-serif);font-size:14px;padding:12px;background:rgba(255,255,255,.84);border-radius:18px}.ds-current{display:flex;min-height:40px;padding:9px 12px;border-radius:11px;color:white;background:var(--ui-primary,#215ff4);text-decoration:none;font-weight:650;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 20px -12px #020d2f}.ds-current:hover{filter:brightness(1.08)}.ds-control:focus-visible{outline:3px solid var(--ui-primary,#215ff4);outline-offset:4px}.ds-nav .ds-control:focus-visible{outline-color:var(--ui-primary,#215ff4)}"
     },
     {
       "name": "Stock chip",
@@ -308,12 +188,12 @@
   ],
   "narrative": {
     "northStar": "Prismatic Liquid Glass",
-    "overview": "OPTIKA uses luminous cobalt and cyan regions, deep navy navigation and readable white glass planes. Reflected edges and optical lens forms give the family its contemporary character; warm peach is a small counterpoint. This replaces the first rendition rejected by the user as simple and dated. Employee work, customer care and public discovery share one material vocabulary, with expression scaled to the task.",
+    "overview": "OPTIKA pairs open cool-white ground, Manrope editorial headings, opaque navy ink, white glass mastheads and cobalt actions. Cyan and peach remain restrained optical accents. Staff and customer surfaces extend the approved public editorial language with readable working planes and familiar controls. This extends Prismatic Liquid Glass without starting another identity.",
     "keyCharacteristics": [
-      "Bright cobalt/cyan atmosphere against deep navy navigation",
-      "White glass planes with inset reflections and directional shadows",
-      "Stable opaque text, tabular figures and familiar controls",
-      "Responsive composition across employee, customer and public surfaces"
+      "Cool-white editorial canvas, navy ink and cobalt actions",
+      "White glass mastheads and restrained 16px working planes",
+      "Stable opaque body text, tabular figures and familiar controls",
+      "Manrope headings across the three applications"
     ],
     "rules": [
       {
@@ -329,7 +209,7 @@
       "Do show actual API data and honest empty states."
     ],
     "donts": [
-      "Don't restore the rejected pale visual world.",
+      "Don't restore cyan page illumination, a navy staff rail or boxed cobalt overview banners to operational surfaces.",
       "Don't blur foreground text or animate the position of working controls.",
       "Don't invent business claims, sales history or drag-and-drop customization.",
       "Don't hand-edit generated theme copies."

@@ -15,7 +15,7 @@ export default defineConfig(({ mode }) => {
     plugins: [react(), tailwindcss(), {
       name: 'offline-shell',
       generateBundle(_options, bundle) {
-        const assets = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg', ...Object.keys(bundle).filter(name => name.startsWith('assets/')).map(name => '/' + name)]
+        const assets = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg', '/fonts/manrope-latin.woff2', '/fonts/manrope-latin-ext.woff2', '/fonts/manrope-cyrillic.woff2', '/fonts/manrope-cyrillic-ext.woff2', ...Object.keys(bundle).filter(name => name.startsWith('assets/')).map(name => '/' + name)]
         this.emitFile({ type: 'asset', fileName: 'sw-assets.js', source: 'self.__SHELL_ASSETS__ = ' + JSON.stringify(assets) + ';' })
       },
     }],

@@ -134,8 +134,11 @@ test('production PWA cold reload keeps route and balance, queues GPS delivery an
         cached.filter((path) => path.startsWith('/assets/')).length,
     ).toBeGreaterThanOrEqual(5)
     expect(cached.some((path) => path.startsWith('/api/'))).toBe(false)
+    expect(cached).toContain('/fonts/manrope-latin.woff2')
+    expect(cached).toContain('/fonts/manrope-cyrillic.woff2')
     online = false
     await context.setOffline(true)
+    expect(await page.evaluate(async () => (await fetch('/fonts/manrope-latin.woff2')).ok)).toBe(true)
     await page.reload()
     await expect(page.getByText('Ali Customer', { exact: false })).toBeVisible()
     await expect(page.getByText(/Offline —/)).toBeVisible()

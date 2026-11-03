@@ -13,6 +13,9 @@ for (const path of routes) {
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
     await expect(page.getByText('home.title', { exact: true })).toHaveCount(0)
     await page.screenshot({ path: testInfo.outputPath('mobile.png'), fullPage: true })
+    await page.setViewportSize({ width: 1280, height: 900 })
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+    await page.screenshot({ path: testInfo.outputPath('desktop.png'), fullPage: true })
   })
 }
 
@@ -28,11 +31,13 @@ for (const locale of ['uz-latn', 'uz-cyrl', 'ru', 'en']) {
   })
 }
 
-test('outside Telegram requires authentication', async ({ page }) => {
+test('outside Telegram requires authentication', async ({ page }, testInfo) => {
   await page.goto('/')
   await expect(page.locator('.customer-auth')).toBeVisible()
   await expect(page.locator('.customer-nav')).toHaveCount(0)
   await expect(page.locator('h1')).toHaveCount(0)
+  await expect(page.locator('.customer-brand')).toHaveText('OPTIKA.')
+  await page.screenshot({ path: testInfo.outputPath('outside-telegram.png'), fullPage: true })
 })
 
 test('empty orders and prescriptions remain readable', async ({ page }) => {

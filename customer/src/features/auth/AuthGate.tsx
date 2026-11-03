@@ -1,3 +1,4 @@
+import { Brand } from '@/components/layout/Brand'
 import { useEffect, useRef } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { api } from '@/lib/api/client'
@@ -40,16 +41,16 @@ export function AuthGate({ children }: { children: ReactNode }) {
 
   if (initData === null && token === null) {
     return (
-      <div className="customer-auth">
+      <AuthSurface>
         <p className="text-neutral-600">{t('auth.outsideTelegram')}</p>
-      </div>
+      </AuthSurface>
     )
   }
 
   if (token === null || (initData !== null && !auth.isSuccess)) {
     if (auth.isError || (auth.isSuccess && token === null)) {
       return (
-        <div className="customer-auth">
+        <AuthSurface>
           <p className="text-neutral-600">{t('auth.error')}</p>
           <Button
             onClick={() => {
@@ -59,14 +60,18 @@ export function AuthGate({ children }: { children: ReactNode }) {
           >
             {t('auth.retry')}
           </Button>
-        </div>
+        </AuthSurface>
       )
     }
 
-    return <div className="customer-auth"><LoadingBlock label={t('auth.connecting')} /></div>
+    return <AuthSurface><LoadingBlock label={t('auth.connecting')} /></AuthSurface>
   }
 
-  if (initData === null && profile.isError) return <div className="customer-auth"><p>{t('auth.error')}</p><Button onClick={()=>profile.refetch()}>{t('auth.retry')}</Button></div>
-  if (initData === null && (!profile.isSuccess || customer === null)) return <div className="customer-auth"><LoadingBlock label={t('auth.connecting')} /></div>
+  if (initData === null && profile.isError) return <AuthSurface><p>{t('auth.error')}</p><Button onClick={()=>profile.refetch()}>{t('auth.retry')}</Button></AuthSurface>
+  if (initData === null && (!profile.isSuccess || customer === null)) return <AuthSurface><LoadingBlock label={t('auth.connecting')} /></AuthSurface>
   return children
+}
+
+function AuthSurface({ children }: { children: ReactNode }) {
+  return <div className="customer-auth"><Brand /><div className="customer-auth-content">{children}</div></div>
 }

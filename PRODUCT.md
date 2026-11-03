@@ -20,6 +20,8 @@ Four locales: Uzbek Latin, derived Cyrillic, Russian and English. Maintain keybo
 ## Brand Commitments
 OPTIKA product name. On 2026-11-02 the user requested Liquid Glass with automatic widget arrangement, then rejected the first rendition as too simple and dated. The confirmed scope is now employee app, customer cabinet and every public page in one brighter, contemporary family. Automatic arrangement means role-appropriate home surfaces and responsive widget placement; no unsupported drag-and-drop customization is implied.
 
+On 2026-11-03 the user chose the new public optical editorial landing as the standard for employee and customer interfaces too: one shared professional family, adapted to the actual work on each surface.
+
 ## Evidence on Hand
 docs/PROJECT.md, docs/IMPLEMENTATION-STATUS.md and docs/EMPLOYEE-WORKFLOWS.md. Real local APIs and sample data are available. Do not invent sales history, trends or business claims to decorate empty dashboards.
 

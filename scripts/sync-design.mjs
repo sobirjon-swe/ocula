@@ -17,4 +17,21 @@ for (const output of outputs) {
         await writeFile(path, source)
     }
 }
+
+
+// App-local public font copies keep production Docker build boundaries unchanged.
+const fontFiles = ['manrope-latin.woff2', 'manrope-latin-ext.woff2', 'manrope-cyrillic.woff2', 'manrope-cyrillic-ext.woff2', 'OFL.txt']
+for (const app of ['admin', 'customer', 'landing']) {
+    for (const file of fontFiles) {
+        const original = await readFile(resolve(root, 'design/fonts', file))
+        const target = resolve(root, app, 'public/fonts', file)
+        if (process.argv.includes('--check')) {
+            const current = await readFile(target).catch(() => null)
+            if (!current?.equals(original)) throw new Error(target + ' differs from canonical font. Run npm run design:sync.')
+        } else {
+            await mkdir(dirname(target), { recursive: true })
+            await writeFile(target, original)
+        }
+    }
+}
 console.log(process.argv.includes('--check') ? 'All three applications share the canonical theme.' : 'Shared theme synchronized to all three applications.')

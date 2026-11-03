@@ -207,7 +207,7 @@ export function ReportsPage() {
                 <h1 className="glass-heading">{report === 'dashboard' ? w('Faoliyat sharhi', 'Обзор деятельности', 'Operations overview') : w('Hisobotlar', 'Отчёты', 'Reports')}</h1>
                 <p className="glass-subtitle">{w('Filiallar, mablag‘lar va e’tibor talab qiladigan ishlar.', 'Филиалы, финансы и задачи, требующие внимания.', 'Branches, finances and work that needs attention.')}</p>
                 </div>
-                {report === 'dashboard' && <div className="overview-actions">{p.includes('sales.order.create') && <Link className="ui-secondary" to="/pos"><Plus size={17}/>{w('Yangi savdo', 'Новая продажа', 'New sale')}</Link>}{p.includes('sales.order.view_any') && <Link className="overview-link" to="/work/orders">{w('Buyurtmalar', 'Заказы', 'Orders')}<ArrowUpRight size={17}/></Link>}</div>}
+                {report === 'dashboard' && <div className="overview-actions">{p.includes('sales.order.create') && <Link className="ui-primary" to="/pos"><Plus size={17}/>{w('Yangi savdo', 'Новая продажа', 'New sale')}</Link>}{p.includes('sales.order.view_any') && <Link className="overview-link" to="/work/orders">{w('Buyurtmalar', 'Заказы', 'Orders')}<ArrowUpRight size={17}/></Link>}</div>}
             </header>
             <div className="glass-toolbar flex flex-wrap items-end gap-3 p-4">
                 <label className="grid min-w-0 flex-1 gap-1 text-sm">

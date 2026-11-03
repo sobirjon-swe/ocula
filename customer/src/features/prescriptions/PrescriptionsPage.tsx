@@ -103,7 +103,7 @@ function EyeBlock({
   t: (key: MessageKey) => string
 }) {
   return (
-    <div className="rounded-xl bg-white/10 p-3">
+    <div className="customer-eye">
       <div className="mb-1.5 text-xs font-semibold tracking-wide text-brand-100 uppercase">{label}</div>
       <dl className="space-y-0.5 text-sm">
         <div className="flex justify-between">
