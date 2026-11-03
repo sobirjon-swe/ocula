@@ -1,26 +1,36 @@
-import { Icon } from "@/components/Icon";
+import Image from "next/image";
 import Link from "next/link";
+import { Icon } from "@/components/Icon";
 import { pageLocale, pageMetadata } from "@/lib/locale";
+import { getEditorialCopy } from "@/lib/editorial";
 import type { LocaleProps } from "@/lib/i18n";
 export const generateMetadata=(props:LocaleProps)=>pageMetadata(props,"","tagline","description");
 
 export default async function Home(props:LocaleProps) {
   const {locale,t}=await pageLocale(props);
-  return <div className="public-shell home-shell">
-    <section className="vision-hero">
-      <div className="hero-copy">
-        <h1>{t.tagline}</h1>
-        <p className="hero-description">{t.description}</p>
-        <div className="hero-actions"><Link href={`/${locale}/booking`} className="ui-primary">{t.book}<Icon name="external"/></Link><Link href={`/${locale}/branches`} className="hero-link">{t.viewBranches}<Icon name="arrow"/></Link></div>
+  const c=getEditorialCopy(locale);
+  const services=[{title:t.exam,text:t.examDescription,href:'prices',icon:'eye' as const},{title:t.range,text:t.rangeDescription,href:'branches',icon:'glasses' as const},{title:t.booking,text:t.bookingDescription,href:'booking',icon:'calendar' as const}];
+  return <div className="editorial-home">
+    <section className="editorial-hero public-shell">
+      <div className="editorial-copy">
+        <h1>{c.hero}</h1>
+        <p className="editorial-description">{t.description}</p>
+        <div className="editorial-actions"><Link href={`/${locale}/booking`} className="ui-primary">{t.book}<Icon name="external"/></Link><Link href={`/${locale}/branches`} className="text-action">{t.branches}<Icon name="arrow"/></Link></div>
+        <a href="#services" className="discover-link">{c.explore}<Icon name="arrow"/></a>
       </div>
-      <div className="optical-art" aria-hidden="true"><div className="optic optic-back"/><div className="optic optic-front"><div className="optic-core"/></div><div className="optic-spark"/><div className="optic-label">OPTIKA<Icon name="glasses"/></div></div>
-      <div className="hero-caption"><span className="caption-dot"/>{t.rangeDescription}</div>
+      <figure className="eyewear-stage">
+        <div className="eyewear-image"><Image src="/images/optical-editorial.png" alt="" fill preload sizes="(max-width: 760px) 100vw, 56vw"/></div>
+        <div className="stage-caption"><Icon name="glasses"/><span>{c.intro}</span></div>
+        <figcaption>{c.concept}</figcaption>
+      </figure>
     </section>
-    <section className="services-editorial" aria-label={t.priceTitle}>
-      <Link href={`/${locale}/prices`} className="service-feature ui-glass"><span className="service-symbol" aria-hidden="true"><Icon name="eye"/></span><div><h2>{t.exam}</h2><p>{t.examDescription}</p></div><span className="service-arrow" aria-hidden="true"><Icon name="external"/></span></Link>
-      <Link href={`/${locale}/branches`} className="service-feature ui-glass"><span className="service-symbol peach" aria-hidden="true"><Icon name="glasses"/></span><div><h2>{t.range}</h2><p>{t.rangeDescription}</p></div><span className="service-arrow" aria-hidden="true"><Icon name="external"/></span></Link>
-      <Link href={`/${locale}/booking`} className="service-feature ui-glass"><span className="service-symbol cyan" aria-hidden="true"><Icon name="calendar"/></span><div><h2>{t.booking}</h2><p>{t.bookingDescription}</p></div><span className="service-arrow" aria-hidden="true"><Icon name="external"/></span></Link>
+    <section id="services" className="service-spread public-shell">
+      <div className="spread-intro"><h2>{c.services}</h2><p>{c.servicesIntro}</p></div>
+      <div className="service-index">{services.map(service=><Link className="service-row" href={`/${locale}/${service.href}`} key={service.href}><span className="index-icon"><Icon name={service.icon}/></span><div><h3>{service.title}</h3><p>{service.text}</p></div><Icon name="external"/></Link>)}</div>
     </section>
-    <section className="visit-banner ui-glass-dark"><div><h2>{t.viewBranches}</h2><p>{t.branchDescription}</p></div><Link className="ui-secondary" href={`/${locale}/branches`}>{t.branches}<Icon name="arrow"/></Link></section>
+    <section className="care-spread public-shell">
+      <div className="care-copy"><Icon name="calendar"/><h2>{c.care}</h2><p>{c.careText}</p><Link href={`/${locale}/booking`} className="ui-secondary">{t.book}<Icon name="external"/></Link></div>
+      <div className="branch-invitation"><h2>{t.viewBranches}</h2><p>{t.branchDescription}</p><Link href={`/${locale}/branches`} className="text-action">{t.branches}<Icon name="arrow"/></Link><div className="branch-wordmark" aria-hidden="true"><Icon name="glasses"/>OPTIKA</div></div>
+    </section>
   </div>;
 }
